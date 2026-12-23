@@ -1,249 +1,68 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Blue Ice Goaltending goalie development calculators and tools.">
   <title>Blue Ice Goaltending | Goalie Development Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>body{margin:0;padding:0;background:#fff;font-family:'Roboto',Arial,sans-serif;} .page-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px;box-sizing:border-box;}</style>
 </head>
 <body>
+<div class="page-wrap">
+<style>
+/* BLUE ICE GOALTENDING TOOLKIT BANNER */
+.big-banner {
+  width: 100%;
+  min-height: 230px;
+  box-sizing: border-box;
+  padding: 35px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 25px;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 85% 50%, #174d78 0%, transparent 40%),
+    linear-gradient(115deg, #061629, #0b2945 65%, #061629);
+  color: #fff;
+  font-family: 'Roboto', Arial, sans-serif;
+  border-bottom: 5px solid #1599e8;
+}
+.big-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image: repeating-linear-gradient(135deg, transparent, transparent 12px, #8bd5ff 13px, transparent 14px);
+  pointer-events: none;
+}
+.big-banner-content { position: relative; z-index: 1; }
+.big-banner-brand { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #55baff; margin-bottom: 12px; }
+.big-banner h1 { font-size: clamp(30px, 5vw, 58px); line-height: 1; font-weight: 800; font-style: italic; text-transform: uppercase; margin: 0; color: #fff; }
+.big-banner-highlight { display: inline-block; background: #1599e8; color: #061629; padding: 8px 22px; margin-top: 12px; font-size: clamp(24px, 4vw, 42px); font-weight: 900; font-style: italic; letter-spacing: 8px; }
+.big-banner-subtitle { margin-top: 20px; font-size: 14px; font-weight: 700; letter-spacing: 4px; color: #d8eaff; }
+@media(max-width: 600px) {
+  .big-banner { min-height: 180px; padding: 25px 20px; }
+  .big-banner-brand { font-size: 13px; }
+  .big-banner-subtitle { font-size: 10px; letter-spacing: 2px; }
+}
+</style>
+<div class="big-banner">
+  <div class="big-banner-content">
+    <div class="big-banner-brand">BLUE ICE GOALTENDING</div>
+    <h1>Goalie Development</h1>
+    <div class="big-banner-highlight">TOOLKIT</div>
+    <div class="big-banner-subtitle">CALCULATORS &nbsp; | &nbsp; TRACKERS &nbsp; | &nbsp; PLANNERS</div>
+  </div>
+</div>
+
 <!-- BLUE ICE GOALTENDING | GOALIE DEVELOPMENT TOOLKIT
 Paste this entire snippet into a WordPress Custom HTML block.
 -->
-  
-<style>
-/* BLUE ICE GOALTENDING TOOLKIT BANNER */
-.big-banner {
-  width: 100%;
-  min-height: 230px;
-  box-sizing: border-box;
-  padding: 35px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  overflow: hidden;
-  position: relative;
-  background:
-    radial-gradient(ellipse at 85% 50%, #174d78 0%, transparent 40%),
-    linear-gradient(115deg, #061629, #0b2945 65%, #061629);
-  color: #fff;
-  font-family: 'Roboto', Arial, sans-serif;
-  border-bottom: 5px solid #1599e8;
-}
-
-.big-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .12;
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent,
-    transparent 12px,
-    #8bd5ff 13px,
-    transparent 14px
-  );
-  pointer-events: none;
-}
-
-.big-banner-content {
-  position: relative;
-  z-index: 1;
-}
-
-.big-banner-brand {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: #55baff;
-  margin-bottom: 12px;
-}
-
-.big-banner h1 {
-  font-size: clamp(30px, 5vw, 58px);
-  line-height: 1;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  margin: 0;
-  color: #fff;
-}
-
-.big-banner-highlight {
-  display: inline-block;
-  background: #1599e8;
-  color: #061629;
-  padding: 8px 22px;
-  margin-top: 12px;
-  font-size: clamp(24px, 4vw, 42px);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 8px;
-}
-
-.big-banner-subtitle {
-  margin-top: 20px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: #d8eaff;
-}
-
-.big-banner-icon {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(75px, 12vw, 145px);
-  opacity: .9;
-  filter: drop-shadow(0 0 18px #1599e8);
-}
-
-@media(max-width: 600px) {
-  .big-banner {
-    min-height: 180px;
-    padding: 25px 20px;
-  }
-  .big-banner-brand {
-    font-size: 13px;
-  }
-  .big-banner-subtitle {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-  .big-banner-icon {
-    font-size: 65px;
-  }
-}
-</style>
-
-<div class="big-banner">
-  <div class="big-banner-content">
-    <div class="big-banner-brand">BLUE ICE GOALTENDING</div>
-    <h1>Goalie Development</h1>
-    <div class="big-banner-highlight">TOOLKIT</div>
-    <div class="big-banner-subtitle">
-      CALCULATORS &nbsp; | &nbsp; TRACKERS &nbsp; | &nbsp; PLANNERS
-    </div>
-  </div>
-  <div class="big-banner-icon">🥅</div>
-</div>
-
-<style>
-/* BLUE ICE GOALTENDING TOOLKIT BANNER */
-.big-banner {
-  width: 100%;
-  min-height: 230px;
-  box-sizing: border-box;
-  padding: 35px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  overflow: hidden;
-  position: relative;
-  background:
-    radial-gradient(ellipse at 85% 50%, #174d78 0%, transparent 40%),
-    linear-gradient(115deg, #061629, #0b2945 65%, #061629);
-  color: #fff;
-  font-family: 'Roboto', Arial, sans-serif;
-  border-bottom: 5px solid #1599e8;
-}
-
-.big-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .12;
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent,
-    transparent 12px,
-    #8bd5ff 13px,
-    transparent 14px
-  );
-  pointer-events: none;
-}
-
-.big-banner-content {
-  position: relative;
-  z-index: 1;
-}
-
-.big-banner-brand {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: #55baff;
-  margin-bottom: 12px;
-}
-
-.big-banner h1 {
-  font-size: clamp(30px, 5vw, 58px);
-  line-height: 1;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  margin: 0;
-  color: #fff;
-}
-
-.big-banner-highlight {
-  display: inline-block;
-  background: #1599e8;
-  color: #061629;
-  padding: 8px 22px;
-  margin-top: 12px;
-  font-size: clamp(24px, 4vw, 42px);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 8px;
-}
-
-.big-banner-subtitle {
-  margin-top: 20px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: #d8eaff;
-}
-
-.big-banner-icon {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(75px, 12vw, 145px);
-  opacity: .9;
-  filter: drop-shadow(0 0 18px #1599e8);
-}
-
-@media(max-width: 600px) {
-  .big-banner {
-    min-height: 180px;
-    padding: 25px 20px;
-  }
-  .big-banner-brand {
-    font-size: 13px;
-  }
-  .big-banner-subtitle {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-  .big-banner-icon {
-    font-size: 65px;
-  }
-}
-</style>
-
-<div class="big-banner">
-  <div class="big-banner-content">
-    <div class="big-banner-brand">BLUE ICE GOALTENDING</div>
-    <h1>Goalie Development</h1>
-    <div class="big-banner-highlight">TOOLKIT</div>
-    <div class="big-banner-subtitle">
-      CALCULATORS &nbsp; | &nbsp; TRACKERS &nbsp; | &nbsp; PLANNERS
-    </div>
-  </div>
-  <div class="big-banner-icon">🥅</div>
-</div>
 <div id="big-goalie-toolkit">
   <style>
     #big-goalie-toolkit{--navy:#0b1f3a;--blue:#1677b8;--ice:#eaf4fa;--line:#d5e0e8;--ink:#263746;font:inherit;color:var(--ink);max-width:1100px;margin:24px auto;line-height:1.5}
@@ -374,13 +193,6 @@ Paste this entire snippet into a WordPress Custom HTML block.
 #big-goalie-toolkit .big-desc,
 #big-goalie-toolkit .big-result {
     color: #333632 !important;
-}
-/* MATCH BLUE ICE WEBSITE FONT */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap');
-
-#big-goalie-toolkit,
-#big-goalie-toolkit * {
-    font-family: 'Roboto', sans-serif !important;
 }
   </style>
 
@@ -663,5 +475,6 @@ Paste this entire snippet into a WordPress Custom HTML block.
 })();
 </script>
 <!-- END BLUE ICE GOALTENDING TOOLKIT -->
+</div>
 </body>
 </html>
