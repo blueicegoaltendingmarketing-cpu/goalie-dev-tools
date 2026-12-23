@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blue Ice Goaltending goalie development calculators and tools.">
+  <title>Blue Ice Goaltending | Goalie Development Toolkit</title>
+</head>
+<body>
+<!-- BLUE ICE GOALTENDING | GOALIE DEVELOPMENT TOOLKIT
+Paste this entire snippet into a WordPress Custom HTML block.
+-->
+<div id="big-goalie-toolkit">
+  <style>
+    #big-goalie-toolkit{--navy:#0b1f3a;--blue:#1677b8;--ice:#eaf4fa;--line:#d5e0e8;--ink:#263746;font:inherit;color:var(--ink);max-width:1100px;margin:24px auto;line-height:1.5}
+    #big-goalie-toolkit *{box-sizing:border-box}
+    #big-goalie-toolkit .big-head{background:var(--navy);color:#fff;padding:28px;border-radius:14px;margin-bottom:18px}
+    #big-goalie-toolkit .big-kicker{font-size:11px;letter-spacing:1.8px;font-weight:800;color:#9bd8f5}
+    #big-goalie-toolkit h2{color:#fff;font-size:clamp(24px,4vw,34px);margin:5px 0}
+    #big-goalie-toolkit .big-head p{color:#e2edf5;margin:0}
+    #big-goalie-toolkit .big-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+    #big-goalie-toolkit .big-nav button,#big-goalie-toolkit button{border:0;border-radius:7px;background:var(--navy);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+    #big-goalie-toolkit button:hover{background:var(--blue)}
+    #big-goalie-toolkit .big-nav button[aria-pressed=true]{background:var(--blue)}
+    #big-goalie-toolkit .big-tool{border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 18px;background:#fff}
+    #big-goalie-toolkit .big-tool h3{color:var(--navy);font-size:21px;margin:0 0 6px}
+    #big-goalie-toolkit .big-desc{color:#526579;margin:0 0 16px}
+    #big-goalie-toolkit .big-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    #big-goalie-toolkit .big-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #big-goalie-toolkit label{display:block;font-weight:700;font-size:14px;margin:8px 0}
+    #big-goalie-toolkit input,#big-goalie-toolkit select{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px 11px;border:1px solid #aebdca;border-radius:7px;background:#fff;color:var(--navy);font:inherit}
+    #big-goalie-toolkit input:focus,#big-goalie-toolkit select:focus{outline:3px solid #b9e3f8;border-color:var(--blue)}
+    #big-goalie-toolkit .big-results{background:var(--ice);border-radius:9px;padding:14px;margin-top:16px}
+    #big-goalie-toolkit .big-results .big-result{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d1e3ef}
+    #big-goalie-toolkit .big-results .big-result:last-child{border:0}
+    #big-goalie-toolkit .big-results strong{color:var(--navy);font-variant-numeric:tabular-nums}
+    #big-goalie-toolkit .big-highlight{font-size:22px;color:var(--blue)!important}
+    #big-goalie-toolkit .big-note{font-size:13px;color:#526579;margin:12px 0 0}
+    #big-goalie-toolkit .big-error{color:#a32626;font-weight:700;min-height:1.3em;margin:8px 0}
+    #big-goalie-toolkit .big-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    #big-goalie-toolkit .big-secondary{background:#e7eef3!important;color:var(--navy)!important}
+    #big-goalie-toolkit .big-secondary:hover{background:#d5e6f1!important}
+    #big-goalie-toolkit table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+    #big-goalie-toolkit th{background:var(--ice);color:var(--navy);text-align:left}
+    #big-goalie-toolkit th,#big-goalie-toolkit td{padding:9px;border:1px solid var(--line)}
+    #big-goalie-toolkit .big-tablewrap{overflow-x:auto}
+    #big-goalie-toolkit .big-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #big-goalie-toolkit .big-checks label{display:flex;align-items:center;gap:8px;font-weight:500}
+    #big-goalie-toolkit .big-checks input{width:auto;min-height:auto;margin:0}
+    #big-goalie-toolkit .big-hidden{display:none}
+    #big-goalie-toolkit .big-foot{background:#f4f7f9;border-radius:10px;padding:15px;font-size:13px;margin-top:18px}
+    @media(max-width:700px){#big-goalie-toolkit .big-grid,#big-goalie-toolkit .big-grid.three{grid-template-columns:1fr}#big-goalie-toolkit .big-tool{padding:16px}#big-goalie-toolkit .big-head{padding:21px}#big-goalie-toolkit .big-checks{grid-template-columns:1fr}}
+
+    /* BLUE ICE WEBSITE-INSPIRED STYLE OVERRIDES */
+    #big-goalie-toolkit{color:#000000}
+    #big-goalie-toolkit .big-tool h3,
+    #big-goalie-toolkit .big-tool h4,
+    #big-goalie-toolkit .big-tool p,
+    #big-goalie-toolkit .big-tool label,
+    #big-goalie-toolkit .big-tool li,
+    #big-goalie-toolkit .big-tool span,
+    #big-goalie-toolkit .big-tool table,
+    #big-goalie-toolkit .big-tool th,
+    #big-goalie-toolkit .big-tool td,
+    #big-goalie-toolkit .big-foot{color:#000000}
+    #big-goalie-toolkit .big-head{color:#ffffff}
+    #big-goalie-toolkit .big-head h2,
+    #big-goalie-toolkit .big-head p{color:#ffffff}
+    #big-goalie-toolkit .big-kicker{color:#9bd8f5}
+    #big-goalie-toolkit .big-nav button,
+    #big-goalie-toolkit button,
+    #big-goalie-toolkit .big-secondary{
+      background:#004DA7!important;
+      color:#ffffff!important;
+      border:0!important;
+      border-radius:5px!important;
+      padding:11px 18px!important;
+      font:inherit;
+      font-weight:700!important;
+      cursor:pointer;
+      transition:background-color .2s ease;
+    }
+    #big-goalie-toolkit .big-nav button:hover,
+    #big-goalie-toolkit button:hover,
+    #big-goalie-toolkit .big-secondary:hover{
+      background:#0b1f3a!important;
+      color:#ffffff!important;
+    }
+    #big-goalie-toolkit .big-highlight{color:#1677b8!important}
+    #big-goalie-toolkit input,
+    #big-goalie-toolkit select{color:#000000!important;background:#ffffff}
+    #big-goalie-toolkit th{color:#000000;background:#eaf4fa}
+    #big-goalie-toolkit .big-error{color:#a32626!important}
+
+    /* ALL NON-BUTTON TEXT BLACK */
+    #big-goalie-toolkit,
+    #big-goalie-toolkit :not(button):not(button *) {
+      color:#000000!important;
+    }
+    #big-goalie-toolkit button,
+    #big-goalie-toolkit button * {
+      color:#FFFFFF!important;
+    }
+    #big-goalie-toolkit button,
+    #big-goalie-toolkit .big-secondary {
+      background:#004DA7!important;
+      border-radius:0!important;
+    }
+    #big-goalie-toolkit button:hover,
+    #big-goalie-toolkit .big-secondary:hover {
+      background:#0B1F3A!important;
+      color:#FFFFFF!important;
+    }
+    #big-goalie-toolkit .big-nav button,
+    #big-goalie-toolkit .big-nav button:hover,
+    #big-goalie-toolkit .big-nav button:active,
+    #big-goalie-toolkit .big-nav button:focus {
+      background:#004DA7!important;
+      color:#FFFFFF!important;
+      border-radius:0!important;
+    }
+
+/* CENTER NAVIGATION BUTTONS */
+#big-goalie-toolkit .big-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+/* BODY TEXT COLOUR — EXCLUDING HEADINGS */
+#big-goalie-toolkit p,
+#big-goalie-toolkit label,
+#big-goalie-toolkit li,
+#big-goalie-toolkit span,
+#big-goalie-toolkit td,
+#big-goalie-toolkit th,
+#big-goalie-toolkit .big-note,
+#big-goalie-toolkit .big-desc,
+#big-goalie-toolkit .big-result {
+    color: #333632 !important;
+}
+  </style>
+
+  <nav class="big-nav" aria-label="Calculator navigation">
+    <button type="button" data-jump="save">Save %</button>
+    <button type="button" data-jump="gaa">GAA</button>
+    <button type="button" data-jump="rebound">Rebound Control</button>
+    <button type="button" data-jump="target">Save % Goal</button>
+    <button type="button" data-jump="shot">Shot Types</button>
+    <button type="button" data-jump="situations">Situations</button>
+    <button type="button" data-jump="development">Development Score</button>
+  </nav>
+
+  <section class="big-tool" id="big-save">
+    <h3>1. Quick Save % &amp; Goals Against Calculator</h3>
+    <p class="big-desc">Calculate results for one game or session, or combine totals from multiple games to see an overall season save percentage. Enter shots on goal and saves; the remaining results calculate automatically.</p>
+    <div class="big-grid">
+      <div>
+        <h4 style="color:var(--navy);margin:0 0 8px">Single Game / Session</h4>
+        <label>Shots against<input type="number" min="0" step="1" data-v="save-shots" placeholder="e.g. 28"></label>
+        <label>Saves<input type="number" min="0" step="1" data-v="save-saves" placeholder="e.g. 25"></label>
+        <div class="big-results" aria-live="polite">
+          <div class="big-result"><span>Goals against</span><strong data-out="save-ga">—</strong></div>
+          <div class="big-result"><span>Save percentage (decimal)</span><strong data-out="save-decimal">—</strong></div>
+          <div class="big-result"><span>Save percentage</span><strong class="big-highlight" data-out="save-percent">—</strong></div>
+          <div style="display:flex;width:100%;height:16px;overflow:hidden;border-radius:20px;background:#d9534f;margin:16px 0 8px"><div data-out="save-bar" style="height:100%;width:0%;background:#16a36a;transition:width .2s ease"></div></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><span>🟢 Saves</span><span>🔴 Goals against</span></div>
+        </div>
+        <p class="big-error" data-error="save"></p>
+        <p class="big-note">Example: 28 shots against and 25 saves = 3 goals against and a .893 save percentage (89.3%).</p>
+      </div>
+      <div>
+        <h4 style="color:var(--navy);margin:0 0 8px">Season / Multiple Games</h4>
+        <label>Total shots against<input type="number" min="0" step="1" data-v="aggregate-shots" placeholder="Add shots against from all games"></label>
+        <label>Total saves<input type="number" min="0" step="1" data-v="aggregate-saves" placeholder="Add saves from all games"></label>
+        <div class="big-results" aria-live="polite">
+          <div class="big-result"><span>Total goals against</span><strong data-out="season-ga">—</strong></div>
+          <div class="big-result"><span>Season save percentage (decimal)</span><strong data-out="season-decimal">—</strong></div>
+          <div class="big-result"><span>Season save percentage</span><strong class="big-highlight" data-out="season-percent">—</strong></div>
+        </div>
+        <p class="big-error" data-error="season-save"></p>
+        <p class="big-note">Add together all shots against and all saves from the Game Tracker, then enter the totals here. Calculate using total saves divided by total shots—not an average of individual game percentages.</p>
+      </div>
+    </div>
+    <h4 style="color:var(--navy);margin:22px 0 8px">Youth Save Percentage Context (Approximate Guidelines)</h4>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px">
+        <thead><tr style="background:var(--ice);text-align:left"><th style="padding:10px;border-bottom:1px solid var(--line)">Age / Level</th><th style="padding:10px;border-bottom:1px solid var(--line)">Below Average</th><th style="padding:10px;border-bottom:1px solid var(--line)">Solid / Average</th><th style="padding:10px;border-bottom:1px solid var(--line)">Strong / Excellent</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:9px;border-bottom:1px solid var(--line)">U11 and under</td><td style="padding:9px;border-bottom:1px solid var(--line)">Below .850</td><td style="padding:9px;border-bottom:1px solid var(--line)">.850–.900</td><td style="padding:9px;border-bottom:1px solid var(--line)">.900+</td></tr>
+          <tr><td style="padding:9px;border-bottom:1px solid var(--line)">U13 (Peewee)</td><td style="padding:9px;border-bottom:1px solid var(--line)">Below .870</td><td style="padding:9px;border-bottom:1px solid var(--line)">.870–.900</td><td style="padding:9px;border-bottom:1px solid var(--line)">.900+</td></tr>
+          <tr><td style="padding:9px;border-bottom:1px solid var(--line)">U15 (Bantam)</td><td style="padding:9px;border-bottom:1px solid var(--line)">Below .880</td><td style="padding:9px;border-bottom:1px solid var(--line)">.880–.910</td><td style="padding:9px;border-bottom:1px solid var(--line)">.910+</td></tr>
+          <tr><td style="padding:9px;border-bottom:1px solid var(--line)">U16–U18 / Junior</td><td style="padding:9px;border-bottom:1px solid var(--line)">Below .890</td><td style="padding:9px;border-bottom:1px solid var(--line)">.890–.910</td><td style="padding:9px;border-bottom:1px solid var(--line)">.910–.920+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="big-results" style="margin-top:16px">
+      <strong>Important Notes</strong>
+      <ul style="margin:8px 0 0;padding-left:20px">
+        <li>These ranges are approximate. Shot quality, team defence and level of competition heavily influence save percentage.</li>
+        <li>A goalie facing many high-danger chances can have a lower save percentage and still be playing very well.</li>
+        <li>Always compare within the same age group and competitive level. Do not compare a house-league U13 goalie to an AA U13 goalie.</li>
+        <li>Save percentage is useful context, but recovery, rebound control, positioning and compete level matter more for long-term development.</li>
+        <li>Track performance over time rather than relying on a single-game result.</li>
+      </ul>
+    </div>
+    <p class="big-note"><strong>Formulas:</strong> Goals Against = Shots Against − Saves. Save Percentage = Saves ÷ Shots Against. The calculator displays the decimal (for example, .893) and the percentage (89.3%). Only enter shots on goal—not missed or blocked shots.</p>
+  </section>
+
+  <section class="big-tool" id="big-gaa">
+    <h3>2. Goals-Against Average (GAA) Calculator</h3>
+    <p class="big-desc">GAA estimates goals allowed per 60 minutes played.</p>
+    <div class="big-grid">
+      <label>Goals against<input type="number" min="0" step="1" data-v="gaa-goals" placeholder="e.g. 3"></label>
+      <label>Minutes played<input type="number" min="0" step="0.1" data-v="gaa-minutes" placeholder="e.g. 45"></label>
+    </div>
+    <div class="big-results" aria-live="polite"><div class="big-result"><span>Goals-against average</span><strong class="big-highlight" data-out="gaa-value">—</strong></div></div>
+    <p class="big-error" data-error="gaa"></p>
+  </section>
+
+  <section class="big-tool" id="big-rebound">
+    <h3>3. Rebound Control Calculator</h3>
+    <p class="big-desc">Track how often rebounds are directed away from danger or controlled. Use the same definition consistently from game to game.</p>
+    <div class="big-grid three">
+      <label>Rebound opportunities<input type="number" min="0" step="1" data-v="reb-total" placeholder="e.g. 12"></label>
+      <label>Rebounds controlled / directed safely<input type="number" min="0" step="1" data-v="reb-controlled" placeholder="e.g. 8"></label>
+      <label>Dangerous second chances allowed<input type="number" min="0" step="1" data-v="reb-danger" placeholder="e.g. 2"></label>
+    </div>
+    <div class="big-results" aria-live="polite">
+      <div class="big-result"><span>Controlled rebound rate</span><strong class="big-highlight" data-out="reb-rate">—</strong></div>
+      <div class="big-result"><span>Dangerous second-chance rate</span><strong data-out="reb-danger-rate">—</strong></div>
+      <div class="big-result"><span>Uncontrolled / other rebounds</span><strong data-out="reb-other">—</strong></div>
+    </div>
+    <p class="big-error" data-error="reb"></p>
+    <p class="big-note">This is a self-tracking metric, not a standardized league statistic. A rebound may be considered controlled if it is frozen, steered to a safe area, or directed away from an immediate scoring chance.</p>
+  </section>
+
+  <section class="big-tool" id="big-target">
+    <h3>4. Save Percentage Goal Calculator</h3>
+    <p class="big-desc">Estimate how many consecutive saves, with no additional goals allowed, are needed to reach a target save percentage.</p>
+    <div class="big-grid three">
+      <label>Current shots against<input type="number" min="0" step="1" data-v="target-shots" placeholder="e.g. 200"></label>
+      <label>Current saves<input type="number" min="0" step="1" data-v="target-saves" placeholder="e.g. 178"></label>
+      <label>Target save percentage (%)<input type="number" min="0.1" max="100" step="0.1" data-v="target-percent" value="90"></label>
+    </div>
+    <div class="big-results" aria-live="polite">
+      <div class="big-result"><span>Current save percentage</span><strong data-out="target-current">—</strong></div>
+      <div class="big-result"><span>Additional saves needed</span><strong class="big-highlight" data-out="target-needed">—</strong></div>
+      <div class="big-result"><span>Projected shots / saves at target</span><strong data-out="target-projection">—</strong></div>
+    </div>
+    <p class="big-error" data-error="target"></p>
+    <p class="big-note">This is a mathematical estimate, not a prediction of future performance. It assumes every additional shot is saved.</p>
+  </section>
+
+  <section class="big-tool" id="big-shot">
+    <h3>5. Shot-Type Performance Calculator</h3>
+    <p class="big-desc">Compare save percentage across shot categories. Enter shots faced and goals allowed for each category.</p>
+    <div class="big-tablewrap">
+      <table>
+        <thead><tr><th>Shot type</th><th>Shots against</th><th>Goals against</th><th>Save %</th></tr></thead>
+        <tbody data-shot-rows>
+          <tr><td>Wrist shots</td><td><input aria-label="Wrist shots against" type="number" min="0" step="1" data-shot="wrist-shots"></td><td><input aria-label="Wrist shot goals against" type="number" min="0" step="1" data-shot="wrist-goals"></td><td data-shot-out="wrist">—</td></tr>
+          <tr><td>Slap shots</td><td><input aria-label="Slap shots against" type="number" min="0" step="1" data-shot="slap-shots"></td><td><input aria-label="Slap shot goals against" type="number" min="0" step="1" data-shot="slap-goals"></td><td data-shot-out="slap">—</td></tr>
+          <tr><td>One-timers</td><td><input aria-label="One-timers against" type="number" min="0" step="1" data-shot="one-shots"></td><td><input aria-label="One-timer goals against" type="number" min="0" step="1" data-shot="one-goals"></td><td data-shot-out="one">—</td></tr>
+          <tr><td>Breakaways</td><td><input aria-label="Breakaways against" type="number" min="0" step="1" data-shot="break-shots"></td><td><input aria-label="Breakaway goals against" type="number" min="0" step="1" data-shot="break-goals"></td><td data-shot-out="break">—</td></tr>
+          <tr><td>Rebounds</td><td><input aria-label="Rebound shots against" type="number" min="0" step="1" data-shot="rebound-shots"></td><td><input aria-label="Rebound goals against" type="number" min="0" step="1" data-shot="rebound-goals"></td><td data-shot-out="rebound">—</td></tr>
+          <tr><td>Deflections</td><td><input aria-label="Deflections against" type="number" min="0" step="1" data-shot="deflect-shots"></td><td><input aria-label="Deflection goals against" type="number" min="0" step="1" data-shot="deflect-goals"></td><td data-shot-out="deflect">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="big-results" aria-live="polite"><div class="big-result"><span>Combined save percentage for entered categories</span><strong class="big-highlight" data-out="shot-overall">—</strong></div></div>
+    <p class="big-error" data-error="shot"></p>
+    <p class="big-note">Only enter shots that belong to the category. Shot quality and sample size can make category percentages volatile.</p>
+  </section>
+
+  <section class="big-tool" id="big-situations">
+    <h3>6. Situational Save Percentage Calculator</h3>
+    <p class="big-desc">Compare performance in different game situations.</p>
+    <div class="big-tablewrap">
+      <table>
+        <thead><tr><th>Situation</th><th>Shots against</th><th>Goals against</th><th>Save %</th></tr></thead>
+        <tbody>
+          <tr><td>Even strength</td><td><input aria-label="Even strength shots" type="number" min="0" step="1" data-sit="even-shots"></td><td><input aria-label="Even strength goals" type="number" min="0" step="1" data-sit="even-goals"></td><td data-sit-out="even">—</td></tr>
+          <tr><td>Power play</td><td><input aria-label="Power play shots" type="number" min="0" step="1" data-sit="power-shots"></td><td><input aria-label="Power play goals" type="number" min="0" step="1" data-sit="power-goals"></td><td data-sit-out="power">—</td></tr>
+          <tr><td>Penalty kill</td><td><input aria-label="Penalty kill shots" type="number" min="0" step="1" data-sit="pk-shots"></td><td><input aria-label="Penalty kill goals" type="number" min="0" step="1" data-sit="pk-goals"></td><td data-sit-out="pk">—</td></tr>
+          <tr><td>Shootout</td><td><input aria-label="Shootout shots" type="number" min="0" step="1" data-sit="shootout-shots"></td><td><input aria-label="Shootout goals" type="number" min="0" step="1" data-sit="shootout-goals"></td><td data-sit-out="shootout">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="big-results" aria-live="polite"><div class="big-result"><span>Combined save percentage for entered situations</span><strong class="big-highlight" data-out="sit-overall">—</strong></div></div>
+    <p class="big-error" data-error="sit"></p>
+    <p class="big-note">Shootout statistics are usually recorded separately from standard game save percentage. Keep them separate when comparing official statistics.</p>
+  </section>
+
+  <section class="big-tool" id="big-development">
+    <h3>7. Goalie Development Score</h3>
+    <p class="big-desc">Rate each skill from 1 (needs significant development) to 5 (a consistent strength). The result is a self-assessment snapshot, not a formal evaluation.</p>
+    <div class="big-grid">
+      <label>Skating and movement<select data-skill="Skating and movement"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Positioning and angles<select data-skill="Positioning and angles"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Puck tracking<select data-skill="Puck tracking"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Rebound control<select data-skill="Rebound control"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Recovery and second saves<select data-skill="Recovery and second saves"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Puck handling<select data-skill="Puck handling"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Compete and composure<select data-skill="Compete and composure"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Communication<select data-skill="Communication"><option value="">Select rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <div class="big-actions"><button type="button" data-action="score-development">Calculate development score</button><button type="button" class="big-secondary" data-action="reset-development">Reset ratings</button></div>
+    <div class="big-results big-hidden" data-out="development-results" aria-live="polite"></div>
+    <p class="big-error" data-error="development"></p>
+  </section>
+
+  <div class="big-foot"><strong>Important:</strong> These tools are intended for development and self-tracking. Statistics are most useful when recorded consistently and considered alongside shot quality, competition level, team defence and coaching feedback. Blue Ice Goaltending should review age-specific benchmarks before using them to evaluate players.</div>
+</div>
+
+<script>
+(function(){
+  const root=document.getElementById('big-goalie-toolkit');
+  if(!root || root.dataset.ready==='1') return;
+  root.dataset.ready='1';
+  const $=(s)=>root.querySelector(s);
+  const val=(key)=>{const el=$('[data-v="'+key+'"]');return el?el.value.trim():''};
+  const num=(key)=>val(key)===''?null:Number(val(key));
+  const out=(key,value)=>{const el=$('[data-out="'+key+'"]');if(el)el.textContent=value};
+  const err=(key,value)=>{const el=$('[data-error="'+key+'"]');if(el)el.textContent=value};
+  const pct=(n,d)=>d>0?((n/d)*100).toFixed(1)+'%':'—';
+  const validWhole=(x)=>Number.isInteger(x)&&x>=0;
+
+  root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
+    const target=$('#big-'+b.dataset.jump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+
+  function calcSave(){
+    const shots=num('save-shots'),saves=num('save-saves');
+    if(shots===null&&saves===null){['save-ga','save-decimal','save-percent'].forEach(k=>out(k,'—'));const bar=$('[data-out="save-bar"]');if(bar)bar.style.width='0%';err('save','');return}
+    if(!validWhole(shots)||!validWhole(saves)){err('save','Enter whole numbers of zero or greater for shots and saves.');return}
+    if(saves>shots){err('save','Saves cannot be greater than shots against.');return}
+    err('save','');const goals=shots-saves;
+    out('save-ga',goals);out('save-decimal',shots?(saves/shots).toFixed(3).replace(/^0/,''):'—');out('save-percent',pct(saves,shots));
+    const bar=$('[data-out="save-bar"]');if(bar)bar.style.width=(shots?((saves/shots)*100):0)+'%';
+  }
+  $('[data-v="save-shots"]').addEventListener('input',calcSave);
+  $('[data-v="save-saves"]').addEventListener('input',calcSave);
+
+  function calcSeasonSave(){
+    const shots=num('aggregate-shots'),saves=num('aggregate-saves');
+    if(shots===null&&saves===null){['season-ga','season-decimal','season-percent'].forEach(k=>out(k,'—'));err('season-save','');return}
+    if(!validWhole(shots)||!validWhole(saves)){err('season-save','Enter whole numbers of zero or greater for total shots and total saves.');return}
+    if(saves>shots){err('season-save','Total saves cannot be greater than total shots against.');return}
+    err('season-save','');out('season-ga',shots-saves);out('season-decimal',shots?(saves/shots).toFixed(3).replace(/^0/,''):'—');out('season-percent',pct(saves,shots));
+  }
+  $('[data-v="aggregate-shots"]').addEventListener('input',calcSeasonSave);
+  $('[data-v="aggregate-saves"]').addEventListener('input',calcSeasonSave);
+
+  function calcGaa(){
+    const goals=num('gaa-goals'),mins=num('gaa-minutes');
+    if(goals===null&&mins===null){out('gaa-value','—');err('gaa','');return}
+    if(goals===null||mins===null||!validWhole(goals)||!Number.isFinite(mins)||mins<0){err('gaa','Enter goals against as a whole number and minutes played as zero or greater.');return}
+    if(mins===0){err('gaa','Minutes played must be greater than zero.');out('gaa-value','—');return}
+    err('gaa','');out('gaa-value',((goals/mins)*60).toFixed(2));
+  }
+  $('[data-v="gaa-goals"]').addEventListener('input',calcGaa);$('[data-v="gaa-minutes"]').addEventListener('input',calcGaa);
+
+  function calcRebound(){
+    const total=num('reb-total'),controlled=num('reb-controlled'),danger=num('reb-danger');
+    if([total,controlled,danger].every(x=>x===null)){['reb-rate','reb-danger-rate','reb-other'].forEach(k=>out(k,'—'));err('reb','');return}
+    if(![total,controlled,danger].every(validWhole)){err('reb','Enter whole numbers of zero or greater in all three fields.');return}
+    if(controlled>total||danger>total){err('reb','Controlled rebounds and dangerous second chances cannot exceed total rebound opportunities.');return}
+    err('reb','');out('reb-rate',pct(controlled,total));out('reb-danger-rate',pct(danger,total));out('reb-other',total-controlled);
+  }
+  ['reb-total','reb-controlled','reb-danger'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcRebound));
+
+  function calcTarget(){
+    const shots=num('target-shots'),saves=num('target-saves'),target=num('target-percent')/100;
+    if(shots===null&&saves===null){out('target-current','—');out('target-needed','—');out('target-projection','—');err('target','');return}
+    if(!validWhole(shots)||!validWhole(saves)||saves>shots||!Number.isFinite(target)||target<=0||target>=1){err('target','Enter valid whole-number shots and saves (saves cannot exceed shots), and a target between 0.1% and 99.9%.');return}
+    err('target','');out('target-current',pct(saves,shots));
+    if(shots===0){out('target-needed','Enter at least one shot');out('target-projection','—');return}
+    const current=saves/shots;
+    if(current>=target){out('target-needed','0 — target already reached');out('target-projection',shots+' shots / '+saves+' saves');return}
+    const needed=Math.ceil((target*shots-saves)/(1-target)-1e-10);
+    out('target-needed',needed);out('target-projection',(shots+needed)+' shots / '+(saves+needed)+' saves');
+  }
+  ['target-shots','target-saves','target-percent'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcTarget));
+
+  function calcCategory(prefix,attr,output,errorKey){
+    let shots=0,goals=0,any=false,bad=false;
+    root.querySelectorAll('['+attr+']').forEach(el=>{
+      const x=el.value.trim()===''?null:Number(el.value);
+      if(x!==null){any=true;if(!validWhole(x))bad=true;}
+    });
+    const groups=prefix==='shot'?['wrist','slap','one','break','rebound','deflect']:['even','power','pk','shootout'];
+    groups.forEach(g=>{
+      const sEl=$('['+attr+'="'+g+'-shots"]'),gEl=$('['+attr+'="'+g+'-goals"]');
+      const s=sEl.value.trim()===''?null:Number(sEl.value),ga=gEl.value.trim()===''?null:Number(gEl.value);
+      const cell=$('['+(prefix==='shot'?'data-shot-out':'data-sit-out')+'="'+g+'"]');
+      if(s!==null||ga!==null)any=true;
+      if((s!==null&&!validWhole(s))||(ga!==null&&!validWhole(ga))||(s!==null&&ga!==null&&ga>s))bad=true;
+      if(s!==null&&ga!==null&&validWhole(s)&&validWhole(ga)&&ga<=s){shots+=s;goals+=ga;if(cell)cell.textContent=pct(s-ga,s)}
+      else if(cell)cell.textContent='—';
+    });
+    if(bad){err(errorKey,'Use whole numbers of zero or greater; goals against cannot exceed shots against.');out(output,'—');return}
+    err(errorKey,'');out(output,any&&shots>0?pct(shots-goals,shots):'—');
+  }
+  root.querySelectorAll('[data-shot]').forEach(el=>el.addEventListener('input',()=>calcCategory('shot','data-shot','shot-overall','shot')));
+  root.querySelectorAll('[data-sit]').forEach(el=>el.addEventListener('input',()=>calcCategory('sit','data-sit','sit-overall','sit')));
+
+  $('[data-action="score-development"]').addEventListener('click',()=>{
+    const items=Array.from(root.querySelectorAll('[data-skill]')).map(el=>({name:el.dataset.skill,value:Number(el.value)}));
+    if(items.some(x=>!x.value)){err('development','Please rate all eight skill areas before calculating.');return}
+    err('development','');const avg=items.reduce((a,x)=>a+x.value,0)/items.length;
+    const sorted=items.slice().sort((a,b)=>a.value-b.value);
+    const box=$('[data-out="development-results"]');box.classList.remove('big-hidden');
+    box.innerHTML='<div class="big-result"><span>Average development score</span><strong class="big-highlight">'+avg.toFixed(2)+' / 5</strong></div><p><strong>Potential focus areas to discuss:</strong> '+sorted.slice(0,2).map(x=>x.name+' ('+x.value+'/5)').join(', ')+'</p><p class="big-note">Use the ratings as conversation starters with a qualified goalie coach. The average is not a standardized goalie ranking.</p>';
+  });
+  $('[data-action="reset-development"]').addEventListener('click',()=>{
+    root.querySelectorAll('[data-skill]').forEach(el=>el.value='');const box=$('[data-out="development-results"]');box.classList.add('big-hidden');box.innerHTML='';err('development','');
+  });
+
+})();
+</script>
+<!-- END BLUE ICE GOALTENDING TOOLKIT -->
+</body>
+</html>
