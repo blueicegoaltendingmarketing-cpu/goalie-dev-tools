@@ -203,7 +203,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
 }
 
     #big-goalie-toolkit .big-timer{font-size:clamp(34px,7vw,58px);font-weight:800;color:#004DA7!important;text-align:center;font-variant-numeric:tabular-nums;padding:12px}
-    #big-goalie-toolkit .big-rink{width:100%;max-width:760px;margin:14px auto;border:2px solid #b7c9d8;background:#f7fbfd;display:block;touch-action:manipulation}
+    #big-goalie-toolkit .big-rink{width:100%;max-width:none;margin:14px auto;border:2px solid #b7c9d8;background:#f7fbfd;display:block;touch-action:manipulation}
     #big-goalie-toolkit .big-rink text{font-family:Roboto,Arial,sans-serif;font-size:13px;fill:#34495e}
     #big-goalie-toolkit .big-rink .zone{fill:none;stroke:#d34b4b;stroke-width:2}
     #big-goalie-toolkit .big-rink .line{stroke:#8aa7bb;stroke-width:2}
@@ -229,6 +229,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <button type="button" data-jump="periods">Period Splits</button>
     <button type="button" data-jump="gsax">GSAx &amp; Danger Zones</button>
     <button type="button" data-jump="sharpening">Skate Sharpening</button>
+    <button type="button" data-jump="positioning">Angle &amp; Positioning</button>
   </nav>
 
   <section class="big-tool" id="big-save">
@@ -537,6 +538,81 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
+  <section class="big-tool" id="big-positioning">
+    <h3>13. Goalie Angle &amp; Positioning Coach</h3>
+    <p class="big-desc">Place or drag the puck and the blue goalie automatically moves to the suggested position and depth. You can still drag the blue goalie afterward to compare a different position.</p>
+    <div class="big-grid">
+      <div>
+        <div class="big-results" style="margin-top:0">
+          <strong>Interactive rink view</strong>
+          <p class="big-note"><strong>How to use:</strong> 1. Click or drag the red puck to change the threat location. 2. The blue G automatically moves to the suggested position and depth. 3. Drag the blue G afterward if you want to compare another position. The green T remains as the suggested target.</p>
+          <svg data-positioning-rink viewBox="0 0 600 430" role="img" aria-label="Top-down hockey zone showing the net, puck, goalie and shooting angle" style="width:100%;height:auto;display:block;touch-action:none;background:#f8fcff;border:1px solid #b9cbd8;border-radius:8px;margin-top:10px">
+            <defs>
+              <linearGradient id="big-ice-tone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#f1f8fc"/>
+              </linearGradient>
+            </defs>
+            <rect x="18" y="15" width="564" height="400" rx="16" fill="url(#big-ice-tone)" stroke="#8ca8bb" stroke-width="3"/>
+            <!-- Blue line and goal line -->
+            <path d="M20 20 H580" stroke="#2678bd" stroke-width="4" opacity=".9"/>
+            <path d="M20 380 H580" stroke="#d9534f" stroke-width="3" opacity=".9"/>
+            <!-- End-zone faceoff circles, dots and hash marks -->
+            <g fill="none" stroke="#d9534f" stroke-width="2.2" opacity=".9">
+              <circle cx="145" cy="250" r="70"/>
+              <circle cx="455" cy="250" r="70"/>
+              <path d="M75 250 H215 M385 250 H525" stroke-width="1.4" opacity=".45"/>
+            </g>
+            <g fill="#d9534f">
+              <circle cx="145" cy="250" r="4.5"/>
+              <circle cx="455" cy="250" r="4.5"/>
+              <circle cx="145" cy="250" r="2" fill="#fff"/>
+              <circle cx="455" cy="250" r="2" fill="#fff"/>
+            </g>
+            <g stroke="#d9534f" stroke-width="3" stroke-linecap="round">
+              <path d="M126 180 l-8 -9 M164 180 l8 -9 M126 320 l-8 9 M164 320 l8 9"/>
+              <path d="M436 180 l-8 -9 M474 180 l8 -9 M436 320 l-8 9 M474 320 l8 9"/>
+              <path d="M75 238 v24 M215 238 v24 M385 238 v24 M525 238 v24"/>
+            </g>
+            <!-- Goalie crease and net -->
+            <path d="M244 380 A56 56 0 0 1 356 380 L244 380 Z" fill="#dceef8" fill-opacity=".95" stroke="#2678bd" stroke-width="2.5"/>
+            <path d="M258 380 V405 M342 380 V405" stroke="#d9534f" stroke-width="5"/>
+            <path d="M258 405 Q300 418 342 405" fill="none" stroke="#d9534f" stroke-width="4"/>
+            <circle cx="300" cy="365" r="5" fill="#d9534f"/>
+            <line data-angle-left x1="300" y1="365" x2="258" y2="380" stroke="#e0a12b" stroke-width="2" stroke-dasharray="6 5"/>
+            <line data-angle-right x1="300" y1="365" x2="342" y2="380" stroke="#e0a12b" stroke-width="2" stroke-dasharray="6 5"/>
+            <line data-angle-centre x1="300" y1="405" x2="300" y2="380" stroke="#1677b8" stroke-width="2" stroke-dasharray="7 5"/>
+            <line data-goalie-left x1="300" y1="330" x2="258" y2="380" stroke="#1677b8" stroke-width="2" stroke-opacity=".8"/>
+            <line data-goalie-right x1="300" y1="330" x2="342" y2="380" stroke="#1677b8" stroke-width="2" stroke-opacity=".8"/>
+            <circle data-recommended cx="300" cy="300" r="13" fill="#00a844" stroke="#ffffff" stroke-width="2.5" pointer-events="none"/><text data-recommended-label x="300" y="304" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" pointer-events="none">T</text>
+            <circle data-goalie cx="300" cy="330" r="11" fill="#1677b8" stroke="#fff" stroke-width="2.5" style="cursor:grab;pointer-events:all" aria-label="Draggable goalie marker"/>
+            <text data-goalie-label x="300" y="334" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" pointer-events="none">G</text>
+            <circle data-puck cx="300" cy="100" r="7" fill="#d9534f" stroke="#fff" stroke-width="2" style="cursor:grab"/>
+            <text x="300" y="27" text-anchor="middle" fill="#526579" font-size="13">OFFENSIVE ZONE</text>
+            <text x="300" y="425" text-anchor="middle" fill="#526579" font-size="12">NET</text>
+            <text x="390" y="305" fill="#008c3a" font-size="12" font-weight="700">GREEN T = SUGGESTED POSITION</text>
+            <text x="390" y="325" fill="#1677b8" font-size="12">Goalie</text>
+          </svg>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:8px"><span>🔴 Puck / shooter</span><span>🟢 T = suggested position</span><span>🔵 G = goalie (drag this)</span><span>🟡 Lines to the posts</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="big-results" aria-live="polite">
+          <div class="big-result" style="padding:14px 12px;background:#eef8f1;border-left:4px solid #00a844;border-radius:6px;margin-bottom:10px"><span><strong>Suggested goalie depth</strong><br><small>Distance out from the goal line · updates with puck position</small></span><strong data-out="positioning-depth-value" style="font-size:1.35em;color:#087c37">—</strong></div>
+          <div class="big-result"><span>Threat location</span><strong data-out="positioning-location">High slot</strong></div>
+          <div class="big-result"><span>Open-net angle from puck</span><strong data-out="positioning-angle">—</strong></div>
+          <div class="big-result"><span>Goalie-to-post angle (updates as you drag)</span><strong data-out="positioning-goalie-angle">—</strong></div>
+          <div class="big-result"><span>Alignment check</span><strong data-out="positioning-check">Aligned</strong></div>
+          <p class="big-note" style="margin:8px 0 0">Depth is shown in illustrative rink units, not feet or inches. The recommendation is a teaching estimate, not a fixed coaching rule.</p>
+        </div>
+        <div class="big-actions"><button type="button" data-action="positioning-align">Move goalie to suggested position</button><button type="button" class="big-secondary" data-action="positioning-reset">Reset scenario</button></div>
+        <p class="big-note" data-out="positioning-explanation">When you move the red puck, the blue G automatically moves to the suggested position. You can then drag the blue G manually to compare another position; the green T stays on the suggested target.</p>
+      </div>
+    </div>
+    <p class="big-note">Coaching note: this is a simplified top-down teaching visual. It demonstrates puck-to-net alignment and depth, not a universal exact position. Real positioning also depends on the goalie's stance, movement, screen, pass options, rebound situation and coaching system.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
+
   <div class="big-foot"><strong>Important:</strong> These tools are intended for development and self-tracking. Statistics are most useful when recorded consistently and considered alongside shot quality, competition level, team defence and coaching feedback. Blue Ice Goaltending should review age-specific benchmarks before using them to evaluate players.</div>
 </div>
 
@@ -708,6 +784,55 @@ Paste this entire snippet into a WordPress Custom HTML block.
   function calcGsax(){const x=num('gsax-xga'),ga=num('gsax-ga');if(x!==null||ga!==null){if(!Number.isFinite(x)||x<0||!Number.isInteger(ga)||ga<0){err('gsax','Enter expected goals as a non-negative number and actual goals as a non-negative whole number.');}else{let v=x-ga;out('gsax-value',(v>0?'+':'')+v.toFixed(2));out('gsax-meaning',v>0?'Goals prevented above expected':v<0?'More goals allowed than expected':'Exactly at expected');err('gsax','');}}else{out('gsax-value','—');out('gsax-meaning','—');}
     ['high','low'].forEach(z=>{let sh=num('danger-'+z+'-shots'),g=num('danger-'+z+'-ga');if(sh===null&&g===null){out('danger-'+z+'-pct','—');return;}if(!Number.isInteger(sh)||!Number.isInteger(g)||sh<0||g<0||g>sh){err('gsax','Danger-zone entries must be whole numbers; goals cannot exceed shots.');return;}out('danger-'+z+'-pct',pct(sh-g,sh));});}
   ['gsax-xga','gsax-ga','danger-high-shots','danger-high-ga','danger-low-shots','danger-low-ga'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcGsax));
+
+
+  // Goalie angle and positioning visualizer
+  (function(){
+    const svg=$('[data-positioning-rink]'); if(!svg) return;
+    const puck= $('[data-puck]'), goalie=$('[data-goalie]'), target=$('[data-recommended]');
+    const goal={x:300,y:380}, posts=[{x:258,y:380},{x:342,y:380}];
+    let p={x:300,y:100}, g={x:340,y:330}, dragging=null;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    function suggestedDepth(){const distance=Math.hypot(goal.x-p.x,goal.y-p.y);return Math.round(clamp(30+(distance-55)*0.32,25,100)/5)*5;}
+    function recommended(){const dx=goal.x-p.x,dy=goal.y-p.y,len=Math.hypot(dx,dy)||1,d=suggestedDepth();return {x:clamp(goal.x-dx/len*d,30,570),y:clamp(goal.y-dy/len*d,55,365)};}
+    function angle(a,b,c){const v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};const dot=v1.x*v2.x+v1.y*v2.y;return Math.acos(clamp(dot/(Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y)), -1,1))*180/Math.PI;}
+    function labelLocation(){if(p.y>255)return p.x<250?'Left goal-line area':p.x>350?'Right goal-line area':'Low slot';if(p.y>175)return p.x<240?'Left circle':p.x>360?'Right circle':'Slot';return p.x<220?'Left point / wing':p.x>380?'Right point / wing':'High slot';}
+    function update(){const r=recommended();
+      puck.setAttribute('cx',p.x);puck.setAttribute('cy',p.y);goalie.setAttribute('cx',g.x);goalie.setAttribute('cy',g.y);const goalieLabel=$('[data-goalie-label]');goalieLabel.setAttribute('x',g.x);goalieLabel.setAttribute('y',g.y+5);target.setAttribute('cx',r.x);target.setAttribute('cy',r.y);const targetLabel=$('[data-recommended-label]');targetLabel.setAttribute('x',r.x);targetLabel.setAttribute('y',r.y+5);
+      $('[data-angle-left]').setAttribute('x1',p.x);$('[data-angle-left]').setAttribute('y1',p.y);$('[data-angle-right]').setAttribute('x1',p.x);$('[data-angle-right]').setAttribute('y1',p.y);
+      $('[data-angle-centre]').setAttribute('x1',p.x);$('[data-angle-centre]').setAttribute('y1',p.y);$('[data-angle-centre]').setAttribute('x2',goal.x);$('[data-angle-centre]').setAttribute('y2',goal.y);
+      const a=angle(posts[0],p,posts[1]),ga=angle(posts[0],g,posts[1]),err=Math.hypot(g.x-r.x,g.y-r.y);
+      $('[data-goalie-left]').setAttribute('x1',g.x);$('[data-goalie-left]').setAttribute('y1',g.y);$('[data-goalie-right]').setAttribute('x1',g.x);$('[data-goalie-right]').setAttribute('y1',g.y);
+      out('positioning-location',labelLocation());out('positioning-angle',a.toFixed(1)+'°');out('positioning-goalie-angle',ga.toFixed(1)+'°');out('positioning-check',err<13?'Aligned':err<30?'Slight adjustment':'Outside target line');out('positioning-depth-value',suggestedDepth()+' units');
+      out('positioning-explanation',err<13?'The blue goalie marker is on the green suggested target. Now check stance, hands, and readiness for the next play.':'The blue goalie marker is '+(err<30?'slightly':'noticeably')+' away from the green target. Drag the blue G toward the green T, or use “Move goalie to suggested position.”');
+    }
+    function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return {x:clamp(q.x,30,570),y:clamp(q.y,30,365)};}
+    // Handle drags from the SVG itself so pointer capture remains reliable
+    // across the puck, goalie marker, and touch devices.
+    svg.addEventListener('pointerdown',e=>{
+      const hit=e.target.closest ? e.target.closest('[data-puck], [data-goalie]') : null;
+      if(!hit)return;
+      dragging=hit.hasAttribute('data-puck')?'puck':'goalie';
+      try{svg.setPointerCapture(e.pointerId);}catch(err){}
+      if(dragging==='goalie')goalie.style.cursor='grabbing';
+      e.preventDefault();
+    });
+    svg.addEventListener('pointermove',e=>{
+      if(!dragging)return;
+      const q=point(e);
+      if(dragging==='puck'){p=q;g=recommended();}
+      else{g=q;}
+      update();
+    });
+    function stopDrag(){dragging=null;goalie.style.cursor='grab';}
+    svg.addEventListener('pointerup',stopDrag);
+    svg.addEventListener('pointercancel',stopDrag);
+    svg.addEventListener('lostpointercapture',stopDrag);
+    svg.addEventListener('click',e=>{if(e.target===svg||e.target.tagName==='rect'||e.target.tagName==='path'){p=point(e);g=recommended();update();}});
+    $('[data-action="positioning-align"]').addEventListener('click',()=>{g=recommended();update();});
+    $('[data-action="positioning-reset"]').addEventListener('click',()=>{p={x:300,y:100};const r=recommended();g={x:clamp(r.x+40,30,570),y:r.y};update();});
+    update();
+  })();
 
   const sharpeningGuide={
     '3/8':{depth:'Very deep',bite:'Very high',glide:'Lower',title:'Maximum grip and edge bite',text:'A deep hollow gives the edges a strong feel on the ice. It can help with powerful push-offs and holding an edge, but may feel grabby and create more resistance during shuffles and lateral slides.'},
