@@ -17,6 +17,7 @@
 .big-banner {
   width: 100vw;
   max-width: 100vw;
+  margin-left: calc(50% - 50vw);
   min-height: 230px;
   box-sizing: border-box;
   padding: 35px 5%;
@@ -32,7 +33,6 @@
   color: #fff;
   font-family: 'Roboto', Arial, sans-serif;
   border-bottom: 5px solid #1599e8;
-  margin-left: calc(50% - 50vw);
 }
 .big-banner::after {
   content: "";
@@ -167,12 +167,15 @@ Paste this entire snippet into a WordPress Custom HTML block.
       color:#FFFFFF!important;
     }
     #big-goalie-toolkit .big-nav button,
-    #big-goalie-toolkit .big-nav button:hover,
     #big-goalie-toolkit .big-nav button:active,
     #big-goalie-toolkit .big-nav button:focus {
       background:#004DA7!important;
       color:#FFFFFF!important;
       border-radius:0!important;
+    }
+    #big-goalie-toolkit .big-nav button:hover {
+      background:#0B1F3A!important;
+      color:#FFFFFF!important;
     }
 
 /* CENTER NAVIGATION BUTTONS */
@@ -196,9 +199,23 @@ Paste this entire snippet into a WordPress Custom HTML block.
 #big-goalie-toolkit .big-result {
     color: #333632 !important;
 }
+
+    #big-goalie-toolkit .big-timer{font-size:clamp(34px,7vw,58px);font-weight:800;color:#004DA7!important;text-align:center;font-variant-numeric:tabular-nums;padding:12px}
+    #big-goalie-toolkit .big-rink{width:100%;max-width:760px;margin:14px auto;border:2px solid #b7c9d8;background:#f7fbfd;display:block;touch-action:manipulation}
+    #big-goalie-toolkit .big-rink text{font-family:Roboto,Arial,sans-serif;font-size:13px;fill:#34495e}
+    #big-goalie-toolkit .big-rink .zone{fill:none;stroke:#d34b4b;stroke-width:2}
+    #big-goalie-toolkit .big-rink .line{stroke:#8aa7bb;stroke-width:2}
+    #big-goalie-toolkit .big-rink .marker{cursor:pointer}
+    #big-goalie-toolkit .big-output-list{padding-left:20px}
+    #big-goalie-toolkit .big-back-to-menu{display:flex;justify-content:center;align-items:center;gap:6px;margin:18px auto 0;padding:7px 12px;width:max-content;max-width:100%;background:transparent!important;color:#004DA7!important;font-size:13px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+    #big-goalie-toolkit .big-back-to-menu:hover{color:#0B1F3A!important;text-decoration:underline}
+    #big-goalie-toolkit .big-back-to-menu .big-back-arrow{font-size:17px;line-height:1}
+    #big-goalie-toolkit .big-back-to-menu:focus-visible{outline:2px solid #004DA7;outline-offset:3px}
+
+    @media print{#big-goalie-toolkit .big-nav,#big-goalie-toolkit button{display:none!important}#big-goalie-toolkit .big-tool{break-inside:avoid}}
   </style>
 
-  <nav class="big-nav" aria-label="Calculator navigation">
+  <nav class="big-nav" id="toolkit-menu" aria-label="Calculator navigation">
     <button type="button" data-jump="save">Save %</button>
     <button type="button" data-jump="gaa">GAA</button>
     <button type="button" data-jump="rebound">Rebound Control</button>
@@ -206,6 +223,10 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <button type="button" data-jump="shot">Shot Types</button>
     <button type="button" data-jump="situations">Situations</button>
     <button type="button" data-jump="development">Development Score</button>
+    <button type="button" data-jump="pads">Pad Sizing</button>
+    <button type="button" data-jump="stick">Stick Sizing</button>
+    <button type="button" data-jump="periods">Period Splits</button>
+    <button type="button" data-jump="gsax">GSAx &amp; Danger Zones</button>
   </nav>
 
   <section class="big-tool" id="big-save">
@@ -262,6 +283,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
       </ul>
     </div>
     <p class="big-note"><strong>Formulas:</strong> Goals Against = Shots Against − Saves. Save Percentage = Saves ÷ Shots Against. The calculator displays the decimal (for example, .893) and the percentage (89.3%). Only enter shots on goal—not missed or blocked shots.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-gaa">
@@ -273,6 +295,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     </div>
     <div class="big-results" aria-live="polite"><div class="big-result"><span>Goals-against average</span><strong class="big-highlight" data-out="gaa-value">—</strong></div></div>
     <p class="big-error" data-error="gaa"></p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-rebound">
@@ -290,6 +313,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     </div>
     <p class="big-error" data-error="reb"></p>
     <p class="big-note">This is a self-tracking metric, not a standardized league statistic. A rebound may be considered controlled if it is frozen, steered to a safe area, or directed away from an immediate scoring chance.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-target">
@@ -307,6 +331,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     </div>
     <p class="big-error" data-error="target"></p>
     <p class="big-note">This is a mathematical estimate, not a prediction of future performance. It assumes every additional shot is saved.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-shot">
@@ -328,6 +353,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <div class="big-results" aria-live="polite"><div class="big-result"><span>Combined save percentage for entered categories</span><strong class="big-highlight" data-out="shot-overall">—</strong></div></div>
     <p class="big-error" data-error="shot"></p>
     <p class="big-note">Only enter shots that belong to the category. Shot quality and sample size can make category percentages volatile.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-situations">
@@ -347,6 +373,36 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <div class="big-results" aria-live="polite"><div class="big-result"><span>Combined save percentage for entered situations</span><strong class="big-highlight" data-out="sit-overall">—</strong></div></div>
     <p class="big-error" data-error="sit"></p>
     <p class="big-note">Shootout statistics are usually recorded separately from standard game save percentage. Keep them separate when comparing official statistics.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
+
+  <section class="big-tool" id="big-pads">
+    <h3>8. Goalie Pad Sizing Calculator</h3>
+    <p class="big-desc">Choose a brand and enter the measurement it uses. The calculator provides a starting size based on published sizing charts. Pad fit varies by model and year, so always confirm the knee lands in the center of the knee cradle when the goalie is in their butterfly.</p>
+    <div class="big-grid">
+      <label>Pad brand
+        <select data-v="pad-brand">
+          <option value="bauer">Bauer</option><option value="ccm">CCM</option><option value="warrior">Warrior</option><option value="brians">Brian’s</option><option value="true">True</option><option value="vaughn">Vaughn</option><option value="general">General estimate (any brand)</option>
+        </select>
+      </label>
+      <label>Measurement (inches)
+        <input type="number" min="0" step="0.1" data-v="pad-measure" placeholder="Enter measurement in inches">
+      </label>
+    </div>
+    <div class="big-note" data-pad-instructions>Measure floor to the centre of the kneecap, with a slight bend in the knee and bare foot flat on the floor.</div>
+    <div class="big-grid big-hidden" data-pad-general>
+      <label>Boot length (inches)<input type="number" min="0" step="0.1" data-v="pad-boot" placeholder="Measure the pad boot length"></label>
+      <label>Instep to centre of knee (inches)<input type="number" min="0" step="0.1" data-v="pad-instep" placeholder="Leg slightly bent"></label>
+      <label>Knee to desired thigh height (inches)<input type="number" min="0" step="0.1" data-v="pad-thigh" placeholder="Your preferred thigh rise"></label>
+    </div>
+    <div class="big-results" aria-live="polite">
+      <div class="big-result"><span>Suggested starting size</span><strong class="big-highlight" data-out="pad-size">—</strong></div>
+      <div class="big-result"><span>Measurement entered</span><strong data-out="pad-method">—</strong></div>
+    </div>
+    <p class="big-error" data-error="pads"></p>
+    <p class="big-note">The “+” number (such as +1 or +2) describes thigh rise/coverage preference; it is not a substitute for getting the knee position right. For the general estimate, add boot length + instep-to-knee + desired knee-to-thigh measurement. This is an approximate total length, not a guaranteed stock size.</p>
+    <p class="big-note">Sizing references: <a href="https://truenorthgoaltending.com/how-to-size-goalie-pads/" target="_blank" rel="noopener">brand sizing chart compilation</a>, <a href="https://www.warrior.com/en/guide/hockey-goalie-leg-pad-sizing" target="_blank" rel="noopener">Warrior sizing guide</a>, and <a href="https://customizers.ccmhockeyapps.com/storage/media/2024_ccm_goaliecustomizer_retail.pdf" target="_blank" rel="noopener">CCM fit guide</a>.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
   <section class="big-tool" id="big-development">
@@ -365,7 +421,58 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <div class="big-actions"><button type="button" data-action="score-development">Calculate development score</button><button type="button" class="big-secondary" data-action="reset-development">Reset ratings</button></div>
     <div class="big-results big-hidden" data-out="development-results" aria-live="polite"></div>
     <p class="big-error" data-error="development"></p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
+
+  <section class="big-tool" id="big-stick">
+    <h3>9. Goalie Stick Size Finder</h3>
+    <p class="big-desc">Answer three quick questions to get a beginner-friendly starting size. Age helps identify the usual stick category; height is the main starting guide. Final fit depends on stance and the specific stick model.</p>
+    <div class="big-grid three">
+      <label>Goalie's age<select data-v="stick-age"><option value="">Select age</option><option value="5">5 or younger</option><option value="7">6–8</option><option value="10">9–10</option><option value="12">11–12</option><option value="14">13–14</option><option value="16">15–16</option><option value="18">17 or older</option></select></label>
+      <label>Height – feet<select data-v="stick-feet"><option value="">Feet</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      <label>Height – inches<select data-v="stick-inches"><option value="">Inches</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
+      <label>Stick brand<select data-v="stick-brand"><option value="">Select brand</option><option>Bauer</option><option>CCM</option><option>Warrior</option><option>True</option><option>Vaughn</option><option>Brian's</option><option>Other / not sure</option></select></label>
+      <label>Current paddle length (optional)<input type="number" min="18" max="30" step="0.5" data-v="stick-current" placeholder="e.g. 24"></label>
+    </div>
+    <div class="big-actions"><button type="button" data-action="calc-stick">Find my starting stick size</button></div>
+    <div class="big-results" aria-live="polite"><div class="big-result"><span>Suggested stick category</span><strong class="big-highlight" data-out="stick-category">—</strong></div><div class="big-result"><span>Starting paddle range</span><strong data-out="stick-size">—</strong></div><div class="big-result"><span>Brand guidance</span><strong data-out="stick-brand-note">—</strong></div><div class="big-result"><span>Fit check</span><strong data-out="stick-fit">—</strong></div></div>
+    <p class="big-note">This is a general starting recommendation, not a guaranteed fit or a brand-specific model chart. Printed paddle numbers can differ between manufacturers and models. In particular, some retailer guides note Warrior sizing may run about one number different from other brands; do not convert automatically without checking the exact model.</p>
+    <p class="big-note"><strong>On-ice fit:</strong> Try the stick wearing goalie skates, pads and blocker. In a comfortable ready stance, the blade should lie flat on the ice and the blocker should sit naturally beside the leg pad without a large gap or overlap. Check again in butterfly.</p>
+    <p class="big-note">References: <a href="https://www.sourceforsports.ca/blogs/hockey/selecting-and-sizing-a-goalie-stick" target="_blank" rel="noopener">Source for Sports</a> · <a href="https://goalie.purehockey.com/support/be_a_goalie_tg_equipment_guide/pg_id/6022" target="_blank" rel="noopener">Pure Hockey general sizing guide</a> · <a href="https://www.puckstop.com/pages/goal-stick-sizing" target="_blank" rel="noopener">Puck Stop fitting guidance</a>.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
+
+  <section class="big-tool" id="big-periods">
+    <h3>10. Period-by-Period Performance Tracker</h3>
+    <p class="big-desc">Enter shots against and goals against for each period to compare save percentage and identify patterns. Shootout attempts are not included in regulation save percentage.</p>
+    <div class="big-grid three">
+      <div><h4>1st Period</h4><label>Shots against<input type="number" min="0" step="1" data-v="p1-shots"></label><label>Goals against<input type="number" min="0" step="1" data-v="p1-goals"></label><div class="big-results"><div class="big-result"><span>Save %</span><strong data-out="p1-pct">—</strong></div></div></div>
+      <div><h4>2nd Period</h4><label>Shots against<input type="number" min="0" step="1" data-v="p2-shots"></label><label>Goals against<input type="number" min="0" step="1" data-v="p2-goals"></label><div class="big-results"><div class="big-result"><span>Save %</span><strong data-out="p2-pct">—</strong></div></div></div>
+      <div><h4>3rd Period</h4><label>Shots against<input type="number" min="0" step="1" data-v="p3-shots"></label><label>Goals against<input type="number" min="0" step="1" data-v="p3-goals"></label><div class="big-results"><div class="big-result"><span>Save %</span><strong data-out="p3-pct">—</strong></div></div></div>
+    </div>
+    <div class="big-results"><div class="big-result"><span>Combined save percentage</span><strong class="big-highlight" data-out="period-total">—</strong></div><div class="big-result"><span>Lowest period</span><strong data-out="period-low">—</strong></div></div><p class="big-error" data-error="periods"></p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
+
+  <section class="big-tool" id="big-gsax">
+    <h3>11. GSAx &amp; Danger-Zone Tracker</h3>
+    <p class="big-desc">Enter expected goals (xG) from a trusted tracking source and actual goals against. GSAx is expected goals against minus actual goals against. Positive GSAx means fewer goals were allowed than expected. Use consistent definitions and data providers.</p>
+    <div class="big-grid">
+      <label>Expected goals against (xGA)<input type="number" min="0" step="0.01" data-v="gsax-xga" placeholder="e.g. 3.45"></label>
+      <label>Actual goals against<input type="number" min="0" step="1" data-v="gsax-ga" placeholder="e.g. 2"></label>
+    </div>
+    <div class="big-results"><div class="big-result"><span>Goals Saved Above Expected</span><strong class="big-highlight" data-out="gsax-value">—</strong></div><div class="big-result"><span>Interpretation</span><strong data-out="gsax-meaning">—</strong></div></div>
+    <h4>Danger-zone split</h4><p class="big-desc">Enter shots and goals against by zone. These are user-defined categories; agree on the zones before tracking.</p>
+    <div class="big-grid">
+      <div><h4>High danger</h4><label>Shots<input type="number" min="0" step="1" data-v="danger-high-shots"></label><label>Goals against<input type="number" min="0" step="1" data-v="danger-high-ga"></label><div class="big-results"><div class="big-result"><span>Save %</span><strong data-out="danger-high-pct">—</strong></div></div></div>
+      <div><h4>Low / medium danger</h4><label>Shots<input type="number" min="0" step="1" data-v="danger-low-shots"></label><label>Goals against<input type="number" min="0" step="1" data-v="danger-low-ga"></label><div class="big-results"><div class="big-result"><span>Save %</span><strong data-out="danger-low-pct">—</strong></div></div></div>
+    </div><p class="big-error" data-error="gsax"></p>
+    <p class="big-note">GSAx is only as meaningful as the expected-goal model and shot data used. This calculator does not generate xG from video or shot location.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
+
+
+
 
   <div class="big-foot"><strong>Important:</strong> These tools are intended for development and self-tracking. Statistics are most useful when recorded consistently and considered alongside shot quality, competition level, team defence and coaching feedback. Blue Ice Goaltending should review age-specific benchmarks before using them to evaluate players.</div>
 </div>
@@ -382,6 +489,42 @@ Paste this entire snippet into a WordPress Custom HTML block.
   const err=(key,value)=>{const el=$('[data-error="'+key+'"]');if(el)el.textContent=value};
   const pct=(n,d)=>d>0?((n/d)*100).toFixed(1)+'%':'—';
   const validWhole=(x)=>Number.isInteger(x)&&x>=0;
+
+  const padCharts={
+    bauer:{method:'Floor to centre of kneecap (FTK)',rows:[[12.5,13.5,'Youth S (20”)'],[13,14,'Youth M (22”)'],[13.5,14.5,'Youth L (24”)'],[14,15,'Junior S (26”)'],[15,16,'Junior M (28”)'],[16,18,'Junior L (30”)'],[15,17,'Intermediate XS (28”)'],[16,18,'Intermediate S (30”)'],[17.5,18.5,'Intermediate M (31”)'],[18,19,'Intermediate L (32”)'],[18,19,'Senior XS (32”)'],[19,20,'Senior S (33”)'],[19.5,20.5,'Senior M (34”)'],[20,21.5,'Senior L (35”)'],[21.5,22.5,'Senior XL (36”)'],[22.5,30,'Senior XXL (37”)']]},
+    ccm:{method:'Floor to centre of kneecap (FTK)',rows:[[0,13,'20”'],[13,13.5,'21”'],[13.5,14,'22”'],[14,14.5,'23”'],[15,15.5,'24”'],[15.5,16,'26”'],[16,16.5,'28”'],[16.5,17,'29”'],[17,17.5,'30”'],[17.5,18,'31”'],[18.5,19.5,'32”'],[19.5,20.5,'33”'],[20.5,21.5,'34”'],[22,23,'35”'],[22.5,23.5,'36”'],[23.5,24.5,'37”']]},
+    warrior:{method:'Ankle to centre of kneecap (ATK)',rows:[[0,12.75,'19”'],[12.75,13.75,'21”'],[13.75,14.75,'23”'],[14.75,15.75,'24”'],[15.75,16.75,'26”'],[16.75,17.75,'28”'],[17.75,18.25,'30”'],[18.25,18.75,'31”'],[18.75,19.25,'32”'],[19.25,19.75,'33”'],[19.75,20.25,'34”'],[20.25,20.75,'35”'],[20.75,21.25,'36”'],[21.25,21.75,'37”'],[21.75,25,'38”']]},
+    brians:{method:'Ankle to centre of kneecap (ATK)',rows:[[0,12,'21”'],[12,13.5,'23”'],[13.5,14.5,'25”'],[14.5,15.5,'27” +1'],[15.5,16,'29” +1'],[16,16.5,'30” +1'],[16.5,17,'31” +1'],[17,17.5,'32” +1'],[17.5,18,'33” +1'],[18,18.5,'34” +1'],[18,19,'35” +1'],[19,20,'36” +1'],[20,22,'37–38” +1']]},
+    true:{method:'Floor to centre of kneecap (FTK)',rows:[[18,18.5,'31”'],[19,19.5,'32”'],[20,20.5,'33”'],[21,21.5,'34”'],[22,22.5,'35”'],[22.5,23.5,'36”'],[23.5,25,'37”']]},
+    vaughn:{method:'Floor to centre of kneecap (FTK)',rows:[[12.99,13.58,'20”'],[13.39,14.17,'22”'],[13.78,14.57,'24”'],[14.96,16.14,'26”'],[15.35,16.54,'28”'],[16.93,17.72,'29–30”'],[17.32,18.50,'31–32”'],[19.69,20.87,'32”'],[20.47,21.65,'33”'],[21.65,22.64,'34”'],[22.44,23.62,'35”'],[23.62,25,'36”']]}
+  };
+  function updatePadFields(){
+    const brand=val('pad-brand'),general=brand==='general';
+    $('[data-pad-general]').classList.toggle('big-hidden',!general);
+    $('[data-v="pad-measure"]').parentElement.classList.toggle('big-hidden',general);
+    const info={bauer:'Measure floor to the centre of the kneecap, bare foot flat, knee slightly bent.',ccm:'Measure floor (bare foot) to the middle of the kneecap, knee slightly bent.',warrior:'Measure ankle bone to the centre of the kneecap with a slight bend in the knee.',brians:'Measure ankle to the centre of the kneecap with the leg slightly bent.',true:'Measure floor to the centre of the kneecap.',vaughn:'Measure floor to the centre of the kneecap. Confirm the model-specific chart before buying.'};
+    $('[data-pad-instructions]').textContent=general?'General estimate: measure the boot, instep-to-knee, and desired knee-to-thigh rise separately.':info[brand];
+    out('pad-size','—');out('pad-method','—');err('pads','');
+  }
+  $('[data-v="pad-brand"]').addEventListener('change',updatePadFields);
+  function calcPads(){
+    const brand=val('pad-brand');let size='—',method='—';
+    if(brand==='general'){
+      const boot=num('pad-boot'),instep=num('pad-instep'),thigh=num('pad-thigh');
+      if([boot,instep,thigh].every(x=>x===null)){out('pad-size','—');out('pad-method','—');err('pads','');return}
+      if(![boot,instep,thigh].every(x=>Number.isFinite(x)&&x>0)){err('pads','Enter all three measurements as numbers greater than zero.');return}
+      size=(boot+instep+thigh).toFixed(1)+'” estimated total length';method=boot.toFixed(1)+' + '+instep.toFixed(1)+' + '+thigh.toFixed(1)+' inches';
+    } else {
+      const m=num('pad-measure'),chart=padCharts[brand];
+      if(m===null){out('pad-size','—');out('pad-method','—');err('pads','');return}
+      if(!Number.isFinite(m)||m<=0){err('pads','Enter a measurement greater than zero.');return}
+      const matches=chart.rows.filter(r=>m>=r[0]&&m<=r[1]);
+      size=matches.length?matches.map(r=>r[2]).join(' / '):'No direct chart match — check manufacturer sizing';method=m.toFixed(1)+'” — '+chart.method;
+    }
+    err('pads','');out('pad-size',size);out('pad-method',method);
+  }
+  ['pad-measure','pad-boot','pad-instep','pad-thigh'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcPads));
+  updatePadFields();
 
   root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
     const target=$('#big-'+b.dataset.jump);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
@@ -473,6 +616,35 @@ Paste this entire snippet into a WordPress Custom HTML block.
   $('[data-action="reset-development"]').addEventListener('click',()=>{
     root.querySelectorAll('[data-skill]').forEach(el=>el.value='');const box=$('[data-out="development-results"]');box.classList.add('big-hidden');box.innerHTML='';err('development','');
   });
+
+
+  // Additional Blue Ice tools
+  $('[data-action="calc-stick"]').addEventListener('click',()=>{
+    const ageValue=$('[data-v="stick-age"]').value,ftValue=$('[data-v="stick-feet"]').value,inchValue=$('[data-v="stick-inches"]').value,age=Number(ageValue),ft=Number(ftValue),inch=Number(inchValue),brand=$('[data-v="stick-brand"]').value,cur=num('stick-current');
+    const h=ft*12+inch;
+    if(!ageValue||!ftValue||inchValue===''||!brand||h<36||h>84){out('stick-category','Complete the fields above');out('stick-size','—');out('stick-brand-note','—');out('stick-fit','Select age, height and brand');return;}
+    let category,range;
+    if(h<=48){category='Youth / Junior';range='20–22”';}
+    else if(h<=54){category='Junior / Intermediate';range='22–23”';}
+    else if(h<=60){category='Intermediate';range='23–24”';}
+    else if(h<=65){category='Intermediate / Senior';range='24–25”';}
+    else if(h<=73){category='Senior';range='25–26”';}
+    else {category='Senior';range='26–27”';}
+    // Age is used as a cross-check only; height remains the main screening input.
+    let ageNote='Age is a guide only; use height and the on-ice fit check to choose.';
+    if(age<=8&&h>52) ageNote='This goalie is tall for the typical youth age band. Choose by fit, not age label.';
+    if(age>=14&&h<60) ageNote='This goalie may still fit an intermediate stick. Do not size up based on age alone.';
+    let brandNote=brand==='Warrior'?'Warrior paddle markings may differ from other brands. Confirm the exact model measurement; do not automatically add or subtract an inch.':brand+' selected. Check the exact model chart because printed paddle numbers are not perfectly interchangeable between brands.';
+    out('stick-category',category+' (starting point)');
+    out('stick-size',range+' paddle');
+    out('stick-brand-note',brandNote+' '+ageNote);
+    out('stick-fit',cur?'Current '+cur+'” paddle: compare with the suggested range and test adjacent sizes.':'Try both ends of the range with full gear and goalie skates.');
+  });
+  function calcPeriods(){let totalS=0,totalG=0,vals=[];for(let i=1;i<=3;i++){let sh=num('p'+i+'-shots'),ga=num('p'+i+'-goals');if(sh===null&&ga===null){out('p'+i+'-pct','—');continue;}if(!Number.isInteger(sh)||!Number.isInteger(ga)||sh<0||ga<0||ga>sh){err('periods','Enter whole-number shots and goals for each period; goals cannot exceed shots.');return;}totalS+=sh;totalG+=ga;vals.push({i,p:sh?(sh-ga)/sh:null});out('p'+i+'-pct',pct(sh-ga,sh));}err('periods','');out('period-total',totalS?pct(totalS-totalG,totalS):'—');let valid=vals.filter(x=>x.p!==null).sort((a,b)=>a.p-b.p);out('period-low',valid.length?(['','1st','2nd','3rd'][valid[0].i]+' period ('+(valid[0].p*100).toFixed(1)+'%)'):'—');}
+  ['p1-shots','p1-goals','p2-shots','p2-goals','p3-shots','p3-goals'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcPeriods));
+  function calcGsax(){const x=num('gsax-xga'),ga=num('gsax-ga');if(x!==null||ga!==null){if(!Number.isFinite(x)||x<0||!Number.isInteger(ga)||ga<0){err('gsax','Enter expected goals as a non-negative number and actual goals as a non-negative whole number.');}else{let v=x-ga;out('gsax-value',(v>0?'+':'')+v.toFixed(2));out('gsax-meaning',v>0?'Goals prevented above expected':v<0?'More goals allowed than expected':'Exactly at expected');err('gsax','');}}else{out('gsax-value','—');out('gsax-meaning','—');}
+    ['high','low'].forEach(z=>{let sh=num('danger-'+z+'-shots'),g=num('danger-'+z+'-ga');if(sh===null&&g===null){out('danger-'+z+'-pct','—');return;}if(!Number.isInteger(sh)||!Number.isInteger(g)||sh<0||g<0||g>sh){err('gsax','Danger-zone entries must be whole numbers; goals cannot exceed shots.');return;}out('danger-'+z+'-pct',pct(sh-g,sh));});}
+  ['gsax-xga','gsax-ga','danger-high-shots','danger-high-ga','danger-low-shots','danger-low-ga'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcGsax));
 
 })();
 </script>
