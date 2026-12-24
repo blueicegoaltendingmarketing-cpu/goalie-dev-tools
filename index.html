@@ -263,6 +263,10 @@ Paste this entire snippet into a WordPress Custom HTML block.
         <p class="big-note">Add together all shots against and all saves from the Game Tracker, then enter the totals here. Calculate using total saves divided by total shots—not an average of individual game percentages.</p>
       </div>
     </div>
+    <div class="big-results" style="margin-top:16px">
+      <strong>Important: Empty-Net Goals</strong>
+      <p style="margin:8px 0 0">Empty-net goals are not charged to the goalie’s save percentage. When a goalie is pulled and replaced by an extra attacker, their shots against, saves and minutes played stop being counted at the time they leave the game. Goals scored while the net is empty after that point are not included in the goalie’s save percentage or goals-against average (GAA).</p>
+    </div>
     <h4 style="color:var(--navy);margin:22px 0 8px">Youth Save Percentage Context (Approximate Guidelines)</h4>
     <div style="overflow-x:auto">
       <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px">
@@ -298,6 +302,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     </div>
     <div class="big-results" aria-live="polite"><div class="big-result"><span>Goals-against average</span><strong class="big-highlight" data-out="gaa-value">—</strong></div></div>
     <p class="big-error" data-error="gaa"></p>
+    <p class="big-note"><strong>Empty-net goals:</strong> Once a goalie is pulled and replaced by an extra attacker, their minutes played stop being counted. Goals scored while the net is empty after the goalie has left the game are not charged to that goalie’s GAA. The same timing applies to shots against and saves used to calculate save percentage.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -381,7 +386,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
 
   <section class="big-tool" id="big-pads">
     <h3>8. Goalie Pad Sizing Calculator</h3>
-    <p class="big-desc">Choose a brand and enter the measurement it uses. The calculator provides a starting size based on published sizing charts. Pad fit varies by model and year, so always confirm the knee lands in the center of the knee cradle when the goalie is in their butterfly.</p>
+    <p class="big-desc">Choose one brand and enter the measurement that manufacturer uses. The calculator returns one recommended stock size using the selected brand’s published sizing chart. Some brands also use letter sizing (S, M, L, XL); where the chart provides it, that label is included.</p>
     <div class="big-grid">
       <label>Pad brand
         <select data-v="pad-brand">
@@ -393,18 +398,22 @@ Paste this entire snippet into a WordPress Custom HTML block.
       </label>
     </div>
     <div class="big-note" data-pad-instructions>Measure floor to the centre of the kneecap, with a slight bend in the knee and bare foot flat on the floor.</div>
+    <div class="big-grid big-hidden" data-pad-brians>
+      <label>Brian’s thigh-rise measurement (inches)<input type="number" min="0" step="0.1" data-v="pad-brians-rise" placeholder="Knee centre to desired thigh height"></label>
+      <label>Goalie skate size<input type="number" min="0" step="0.5" data-v="pad-brians-skate" placeholder="e.g. 8"></label>
+    </div>
     <div class="big-grid big-hidden" data-pad-general>
       <label>Boot length (inches)<input type="number" min="0" step="0.1" data-v="pad-boot" placeholder="Measure the pad boot length"></label>
       <label>Instep to centre of knee (inches)<input type="number" min="0" step="0.1" data-v="pad-instep" placeholder="Leg slightly bent"></label>
       <label>Knee to desired thigh height (inches)<input type="number" min="0" step="0.1" data-v="pad-thigh" placeholder="Your preferred thigh rise"></label>
     </div>
     <div class="big-results" aria-live="polite">
-      <div class="big-result"><span>Suggested starting size</span><strong class="big-highlight" data-out="pad-size">—</strong></div>
+      <div class="big-result"><span>Recommended size for selected brand</span><strong class="big-highlight" data-out="pad-size">—</strong></div>
       <div class="big-result"><span>Measurement entered</span><strong data-out="pad-method">—</strong></div>
     </div>
     <p class="big-error" data-error="pads"></p>
-    <p class="big-note">The “+” number (such as +1 or +2) describes thigh rise/coverage preference; it is not a substitute for getting the knee position right. For the general estimate, add boot length + instep-to-knee + desired knee-to-thigh measurement. This is an approximate total length, not a guaranteed stock size.</p>
-    <p class="big-note">Sizing references: <a href="https://truenorthgoaltending.com/how-to-size-goalie-pads/" target="_blank" rel="noopener">brand sizing chart compilation</a>, <a href="https://www.warrior.com/en/guide/hockey-goalie-leg-pad-sizing" target="_blank" rel="noopener">Warrior sizing guide</a>, and <a href="https://customizers.ccmhockeyapps.com/storage/media/2024_ccm_goaliecustomizer_retail.pdf" target="_blank" rel="noopener">CCM fit guide</a>.</p>
+    <p class="big-note">The “+” number (such as +1) describes additional thigh rise/coverage and is part of the displayed Brian’s stock size. Brian’s sizing uses ankle-to-knee, desired knee-to-thigh height, and skate size together; its result is not directly comparable to another brand’s number. Always confirm fit in the exact pad model: the knee should sit centered in the knee cradle in the butterfly. For the general estimate, add boot length + instep-to-knee + desired knee-to-thigh measurement; this is an approximate total length, not a manufacturer size recommendation.</p>
+    <p class="big-note">Sizing references: <a href="https://www.purehockey.com/ui/support/team-sales/catalogs/2025-bauer-team-catalog.pdf" target="_blank" rel="noopener">Bauer sizing chart</a>, <a href="https://customizers.ccmhockeyapps.com/storage/media/2024_ccm_goaliecustomizer_retail.pdf" target="_blank" rel="noopener">CCM fit guide</a>, <a href="https://www.warrior.com/en/guide/hockey-goalie-leg-pad-sizing" target="_blank" rel="noopener">Warrior sizing guide</a>, <a href="https://customizer.truetempergoalie.com/storage/IzCEzVuCHNb0grhMr13qhou2hSxc6v95VbeOy6AQ.pdf" target="_blank" rel="noopener">True sizing chart</a>, <a href="https://www.purehockey.com/product/brians-s-series-goalie-leg-pads-senior/itm/11950-41/" target="_blank" rel="noopener">Brian’s chart reference</a>, and <a href="https://skatersedgecanada.com/pages/vaughn" target="_blank" rel="noopener">Vaughn sizing chart</a>.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -429,19 +438,19 @@ Paste this entire snippet into a WordPress Custom HTML block.
 
   <section class="big-tool" id="big-stick">
     <h3>9. Goalie Stick Size Finder</h3>
-    <p class="big-desc">Answer three quick questions to get a beginner-friendly starting size. Age helps identify the usual stick category; height is the main starting guide. Final fit depends on stance and the specific stick model.</p>
+    <p class="big-desc">Choose the stick brand and enter age and height to get one brand-specific paddle-size starting point based on a published sizing chart. Final fit must be checked in the goalie’s stance and exact model.</p>
     <div class="big-grid three">
       <label>Goalie's age<select data-v="stick-age"><option value="">Select age</option><option value="5">5 or younger</option><option value="7">6–8</option><option value="10">9–10</option><option value="12">11–12</option><option value="14">13–14</option><option value="16">15–16</option><option value="18">17 or older</option></select></label>
       <label>Height – feet<select data-v="stick-feet"><option value="">Feet</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
       <label>Height – inches<select data-v="stick-inches"><option value="">Inches</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></label>
-      <label>Stick brand<select data-v="stick-brand"><option value="">Select brand</option><option>Bauer</option><option>CCM</option><option>Warrior</option><option>True</option><option>Vaughn</option><option>Brian's</option><option>Other / not sure</option></select></label>
+      <label>Stick brand<select data-v="stick-brand"><option value="">Select brand</option><option>Bauer</option><option>CCM</option><option>Warrior</option><option>True</option><option>Other / not sure</option></select></label>
       <label>Current paddle length (optional)<input type="number" min="18" max="30" step="0.5" data-v="stick-current" placeholder="e.g. 24"></label>
     </div>
     <div class="big-actions"><button type="button" data-action="calc-stick">Find my starting stick size</button></div>
-    <div class="big-results" aria-live="polite"><div class="big-result"><span>Suggested stick category</span><strong class="big-highlight" data-out="stick-category">—</strong></div><div class="big-result"><span>Starting paddle range</span><strong data-out="stick-size">—</strong></div><div class="big-result"><span>Brand guidance</span><strong data-out="stick-brand-note">—</strong></div><div class="big-result"><span>Fit check</span><strong data-out="stick-fit">—</strong></div></div>
-    <p class="big-note">This is a general starting recommendation, not a guaranteed fit or a brand-specific model chart. Printed paddle numbers can differ between manufacturers and models. In particular, some retailer guides note Warrior sizing may run about one number different from other brands; do not convert automatically without checking the exact model.</p>
+    <div class="big-results" aria-live="polite"><div class="big-result"><span>Suggested stick category</span><strong class="big-highlight" data-out="stick-category">—</strong></div><div class="big-result"><span>Recommended paddle size</span><strong data-out="stick-size">—</strong></div><div class="big-result"><span>Brand guidance</span><strong data-out="stick-brand-note">—</strong></div><div class="big-result"><span>Fit check</span><strong data-out="stick-fit">—</strong></div></div>
+    <p class="big-note">The recommendation uses the selected brand’s published sizing chart where available. Paddle measurements are not directly interchangeable between brands. Some charts list multiple senior paddle options for the same height band; where the chart does not distinguish between them, this tool gives the smallest listed senior size as a starting point—not a guaranteed fit. Always confirm the exact model’s current chart.</p>
     <p class="big-note"><strong>On-ice fit:</strong> Try the stick wearing goalie skates, pads and blocker. In a comfortable ready stance, the blade should lie flat on the ice and the blocker should sit naturally beside the leg pad without a large gap or overlap. Check again in butterfly.</p>
-    <p class="big-note">References: <a href="https://www.sourceforsports.ca/blogs/hockey/selecting-and-sizing-a-goalie-stick" target="_blank" rel="noopener">Source for Sports</a> · <a href="https://goalie.purehockey.com/support/be_a_goalie_tg_equipment_guide/pg_id/6022" target="_blank" rel="noopener">Pure Hockey general sizing guide</a> · <a href="https://www.puckstop.com/pages/goal-stick-sizing" target="_blank" rel="noopener">Puck Stop fitting guidance</a>.</p>
+    <p class="big-note">Sizing references: <a href="https://ca.bauer.com/pages/size-guide-goalie-sticks" target="_blank" rel="noopener">Bauer official goalie stick size guide</a> · <a href="https://www.inlinewarehouse.com/CCM_XF/descpage-XFGS.html" target="_blank" rel="noopener">CCM model sizing chart</a> · <a href="https://www.icewarehouse.com/Warrior_Answer/descpage-ANGS.html" target="_blank" rel="noopener">Warrior model sizing chart</a> · <a href="https://www.inlinewarehouse.com/True_Hzrdus_5x5/descpage-GS5X5.html" target="_blank" rel="noopener">True model sizing chart</a>. Charts and available sizes can vary by model and season.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -478,63 +487,59 @@ Paste this entire snippet into a WordPress Custom HTML block.
 
   <section class="big-tool" id="big-sharpening">
     <h3>12. Goalie Skate Sharpening Guide</h3>
-    <p class="big-desc">Enter the goalie’s age group, approximate weight and skating experience. The guide will suggest a starting radius of hollow (ROH), then show how every available sharpening depth compares.</p>
+    <p class="big-desc">Start with the hollow the goalie currently uses and what they want to improve. Age, weight and skating experience add context to a cautious starting recommendation.</p>
     <div class="big-grid">
+      <label for="goalie-sharpening-current">Current radius of hollow (ROH)
+        <select id="goalie-sharpening-current" data-v="sharpening-current">
+          <option value="">Not sure / first sharpening</option>
+          <option value="3/8">3/8”</option><option value="1/2">1/2”</option><option value="5/8">5/8”</option><option value="3/4">3/4”</option><option value="7/8">7/8”</option><option value="1">1”</option>
+        </select>
+      </label>
+      <label for="goalie-sharpening-goal">What would the goalie like to improve?
+        <select id="goalie-sharpening-goal" data-v="sharpening-goal">
+          <option value="balanced">A balanced feel / not sure</option>
+          <option value="grip">More grip for pushes and edge holds</option>
+          <option value="glide">More glide and easier lateral movement</option>
+        </select>
+      </label>
       <label for="goalie-sharpening-age">Age group
         <select id="goalie-sharpening-age" data-v="sharpening-age">
-          <option value="">Select age group (optional)</option>
-          <option value="U9">U9 and under</option>
-          <option value="U11">U11</option>
-          <option value="U13">U13</option>
-          <option value="U15">U15</option>
-          <option value="U18">U18</option>
-          <option value="JuniorAdult">Junior / Adult</option>
+          <option value="">Select age group (optional)</option><option value="U9">U9 and under</option><option value="U11">U11</option><option value="U13">U13</option><option value="U15">U15</option><option value="U18">U18</option><option value="JuniorAdult">Junior / Adult</option>
         </select>
       </label>
       <label for="goalie-sharpening-weight">Approximate body weight
         <select id="goalie-sharpening-weight" data-v="sharpening-weight">
-          <option value="">Select weight (optional)</option>
-          <option value="under90">Under 90 lb</option>
-          <option value="90to119">90–119 lb</option>
-          <option value="120to149">120–149 lb</option>
-          <option value="150plus">150 lb or more</option>
+          <option value="">Select weight (optional)</option><option value="under90">Under 90 lb</option><option value="90to119">90–119 lb</option><option value="120to149">120–149 lb</option><option value="150plus">150 lb or more</option>
         </select>
       </label>
       <label for="goalie-sharpening-experience">Skating / edge-control experience
         <select id="goalie-sharpening-experience" data-v="sharpening-experience">
-          <option value="">Select experience (optional)</option>
-          <option value="new">Newer goalie / developing skating skills</option>
-          <option value="developing">Developing edge control</option>
-          <option value="experienced">Experienced / confident edge control</option>
+          <option value="">Select experience (optional)</option><option value="new">Newer goalie / developing skating skills</option><option value="developing">Developing edge control</option><option value="experienced">Experienced / confident edge control</option>
         </select>
+        <small class="big-note" style="display:block;margin-top:5px">Experience helps interpret the recommendation. If you enter a current hollow, your preferred feel—not experience level—sets the suggested one-step change.</small>
       </label>
       <div class="big-results" aria-live="polite" style="grid-column:1/-1">
-        <div class="big-result"><span>Suggested starting hollow</span><strong class="big-highlight" data-out="sharpening-selected">5/8” ROH</strong></div>
-        <div class="big-result"><span>Edge bite</span><strong data-out="sharpening-bite">—</strong></div>
-        <div class="big-result"><span>Glide</span><strong data-out="sharpening-glide">—</strong></div>
-        <p data-out="sharpening-reason" style="margin:8px 0 0">The suggestion will update as you enter the goalie’s details.</p>
+        <div class="big-result"><span>Suggested hollow to try</span><strong class="big-highlight" data-out="sharpening-selected">5/8” ROH</strong></div>
+        <div class="big-result"><span>Edge bite</span><strong data-out="sharpening-bite">Moderate</strong></div>
+        <div class="big-result"><span>Glide</span><strong data-out="sharpening-glide">Moderate</strong></div>
+        <p data-out="sharpening-reason" style="margin:8px 0 0">Choose the goalie’s current hollow and preferred feel to refine the recommendation.</p>
       </div>
     </div>
     <h4 style="margin:20px 0 6px">Radius of Hollow Comparison</h4>
-    <p class="big-note">A larger ROH number is a shallower hollow: less edge bite and more glide. A smaller number is deeper: more bite and less glide.</p>
-    <div class="big-tablewrap">
-      <table aria-label="Goalie skate sharpening depth comparison">
-        <thead><tr><th>Radius of hollow</th><th>Depth</th><th>Edge bite</th><th>Glide</th><th>General feel / attributes</th></tr></thead>
-        <tbody data-out="sharpening-table">
-          <tr data-roh="3/8"><td>3/8&quot;</td><td>Very deep</td><td>Very high</td><td>Lower</td><td>Strong grip; can feel grabby and create more resistance during lateral slides.</td></tr>
-          <tr data-roh="1/2"><td>1/2&quot;</td><td>Deep</td><td>High</td><td>Moderate to lower</td><td>Strong edge engagement for pushes and recoveries, with more resistance than shallower options.</td></tr>
-          <tr data-roh="5/8"><td>5/8&quot;</td><td>Medium</td><td>Moderate</td><td>Moderate</td><td>Middle-ground balance of edge grip and glide.</td></tr>
-          <tr data-roh="3/4"><td>3/4&quot;</td><td>Shallow</td><td>Moderate to lower</td><td>Higher</td><td>Smoother lateral movement and less resistance; requires reliable edge control.</td></tr>
-          <tr data-roh="7/8"><td>7/8&quot;</td><td>Very shallow</td><td>Lower</td><td>High</td><td>Glide-focused and less grabby; less bite for hard pushes and sharp stops.</td></tr>
-          <tr data-roh="1"><td>1&quot;</td><td>Extremely shallow</td><td>Low</td><td>Very high</td><td>Maximum glide focus; reduced bite may make edge holds and powerful pushes feel less secure.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="big-results" data-out="sharpening-age-advice" aria-live="polite">
-      <strong>How the suggestion is determined</strong>
-      <p>Age, weight and skating / edge-control experience are considered together. Age is context only and does not determine the recommendation by itself.</p>
-    </div>
-    <p class="big-note">Age is only a rough indicator. Body weight, skating strength, edge-control skill, blade profile, ice conditions and personal preference all affect how a hollow feels. Smaller or lighter goalies may find a shallower hollow easier to move on, while stronger goalies may prefer more bite—but this is individual. If changing your hollow, move one step at a time and discuss the choice with your skate sharpener or goalie coach.</p>
+    <p class="big-note">A larger ROH number is a shallower hollow: generally less edge bite and more glide. A smaller number is deeper: generally more bite and less glide. Actual feel also depends on blade profile, steel, sharpening quality, ice and technique.</p>
+    <div class="big-tablewrap"><table aria-label="Goalie skate sharpening depth comparison">
+      <thead><tr><th>Radius of hollow</th><th>Depth</th><th>Edge bite</th><th>Glide</th><th>General feel / attributes</th></tr></thead>
+      <tbody data-out="sharpening-table">
+        <tr data-roh="3/8"><td>3/8”</td><td>Very deep</td><td>Very high</td><td>Lower</td><td>Strong grip; can feel grabby and create more resistance during lateral slides.</td></tr>
+        <tr data-roh="1/2"><td>1/2”</td><td>Deep</td><td>High</td><td>Moderate to lower</td><td>Strong edge engagement for pushes and recoveries, with more resistance than shallower options.</td></tr>
+        <tr data-roh="5/8"><td><strong>5/8”</strong></td><td><strong>Medium</strong></td><td><strong>Moderate</strong></td><td><strong>Moderate</strong></td><td><strong>Middle-ground balance of edge grip and glide.</strong></td></tr>
+        <tr data-roh="3/4"><td>3/4”</td><td>Shallow</td><td>Moderate to lower</td><td>Higher</td><td>Smoother lateral movement and less resistance; requires reliable edge control.</td></tr>
+        <tr data-roh="7/8"><td>7/8”</td><td>Very shallow</td><td>Lower</td><td>High</td><td>Glide-focused and less grabby; less bite for hard pushes and sharp stops.</td></tr>
+        <tr data-roh="1"><td>1”</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <div class="big-results" data-out="sharpening-age-advice" aria-live="polite"><strong>How the suggestion is determined</strong><p>The current hollow is the anchor. The tool recommends a cautious one-step change based on the goal, with age, weight and experience as supporting context.</p></div>
+    <p class="big-note">This is a starting point, not a universal formula or substitute for an in-person skate fitting. Change only one step at a time, test it over multiple skates, and ask a qualified skate sharpener or goalie coach for help if edge security or comfort changes.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -559,9 +564,9 @@ Paste this entire snippet into a WordPress Custom HTML block.
             <path d="M20 380 H580" stroke="#d9534f" stroke-width="3" opacity=".9"/>
             <!-- End-zone faceoff circles, dots and hash marks -->
             <g fill="none" stroke="#d9534f" stroke-width="2.2" opacity=".9">
-              <circle cx="145" cy="250" r="70"/>
-              <circle cx="455" cy="250" r="70"/>
-              <path d="M75 250 H215 M385 250 H525" stroke-width="1.4" opacity=".45"/>
+              <circle cx="145" cy="250" r="90"/>
+              <circle cx="455" cy="250" r="90"/>
+              <path d="M55 250 H235 M365 250 H545" stroke-width="1.4" opacity=".45"/>
             </g>
             <g fill="#d9534f">
               <circle cx="145" cy="250" r="4.5"/>
@@ -570,22 +575,21 @@ Paste this entire snippet into a WordPress Custom HTML block.
               <circle cx="455" cy="250" r="2" fill="#fff"/>
             </g>
             <g stroke="#d9534f" stroke-width="3" stroke-linecap="round">
-              <path d="M126 180 l-8 -9 M164 180 l8 -9 M126 320 l-8 9 M164 320 l8 9"/>
-              <path d="M436 180 l-8 -9 M474 180 l8 -9 M436 320 l-8 9 M474 320 l8 9"/>
-              <path d="M75 238 v24 M215 238 v24 M385 238 v24 M525 238 v24"/>
+              <path d="M126 160 l-8 -9 M164 160 l8 -9 M126 340 l-8 9 M164 340 l8 9"/>
+              <path d="M436 160 l-8 -9 M474 160 l8 -9 M436 340 l-8 9 M474 340 l8 9"/>
+              <path d="M55 238 v24 M235 238 v24 M365 238 v24 M545 238 v24"/>
             </g>
             <!-- Goalie crease and net -->
             <path d="M244 380 A56 56 0 0 1 356 380 L244 380 Z" fill="#dceef8" fill-opacity=".95" stroke="#2678bd" stroke-width="2.5"/>
             <path d="M258 380 V405 M342 380 V405" stroke="#d9534f" stroke-width="5"/>
             <path d="M258 405 Q300 418 342 405" fill="none" stroke="#d9534f" stroke-width="4"/>
-            <circle cx="300" cy="365" r="5" fill="#d9534f"/>
             <line data-angle-left x1="300" y1="365" x2="258" y2="380" stroke="#e0a12b" stroke-width="2" stroke-dasharray="6 5"/>
             <line data-angle-right x1="300" y1="365" x2="342" y2="380" stroke="#e0a12b" stroke-width="2" stroke-dasharray="6 5"/>
             <line data-angle-centre x1="300" y1="405" x2="300" y2="380" stroke="#1677b8" stroke-width="2" stroke-dasharray="7 5"/>
             <line data-goalie-left x1="300" y1="330" x2="258" y2="380" stroke="#1677b8" stroke-width="2" stroke-opacity=".8"/>
             <line data-goalie-right x1="300" y1="330" x2="342" y2="380" stroke="#1677b8" stroke-width="2" stroke-opacity=".8"/>
             <circle data-recommended cx="300" cy="300" r="13" fill="#00a844" stroke="#ffffff" stroke-width="2.5" pointer-events="none"/><text data-recommended-label x="300" y="304" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" pointer-events="none">T</text>
-            <circle data-goalie cx="300" cy="330" r="11" fill="#1677b8" stroke="#fff" stroke-width="2.5" style="cursor:grab;pointer-events:all" aria-label="Draggable goalie marker"/>
+            <circle data-goalie cx="300" cy="330" r="11" fill="#1677b8" stroke="#ffffff" stroke-width="0.9" style="cursor:grab;pointer-events:all" aria-label="Draggable goalie marker"/>
             <text data-goalie-label x="300" y="334" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" pointer-events="none">G</text>
             <circle data-puck cx="300" cy="100" r="7" fill="#d9534f" stroke="#fff" stroke-width="2" style="cursor:grab"/>
             <text x="300" y="27" text-anchor="middle" fill="#526579" font-size="13">OFFENSIVE ZONE</text>
@@ -594,22 +598,32 @@ Paste this entire snippet into a WordPress Custom HTML block.
             <text x="390" y="325" fill="#1677b8" font-size="12">Goalie</text>
           </svg>
           <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:8px"><span>🔴 Puck / shooter</span><span>🟢 T = suggested position</span><span>🔵 G = goalie (drag this)</span><span>🟡 Lines to the posts</span></div>
+          <div class="big-actions"><button type="button" class="big-secondary" data-action="positioning-reset">Reset scenario</button></div>
         </div>
       </div>
       <div>
         <div class="big-results" aria-live="polite">
-          <div class="big-result" style="padding:14px 12px;background:#eef8f1;border-left:4px solid #00a844;border-radius:6px;margin-bottom:10px"><span><strong>Suggested goalie depth</strong><br><small>Distance out from the goal line · updates with puck position</small></span><strong data-out="positioning-depth-value" style="font-size:1.35em;color:#087c37">—</strong></div>
+          <div class="big-result"><span>Recommended depth tier</span><strong data-out="positioning-depth-value">B — Base</strong></div>
           <div class="big-result"><span>Threat location</span><strong data-out="positioning-location">High slot</strong></div>
           <div class="big-result"><span>Open-net angle from puck</span><strong data-out="positioning-angle">—</strong></div>
           <div class="big-result"><span>Goalie-to-post angle (updates as you drag)</span><strong data-out="positioning-goalie-angle">—</strong></div>
           <div class="big-result"><span>Alignment check</span><strong data-out="positioning-check">Aligned</strong></div>
-          <p class="big-note" style="margin:8px 0 0">Depth is shown in illustrative rink units, not feet or inches. The recommendation is a teaching estimate, not a fixed coaching rule.</p>
+          <p class="big-note" style="margin:8px 0 0">The recommendation uses the A–D depth tiers below. It can estimate depth from puck location and angle, but it cannot see breakaways, lateral pass options, screens or rebound situations. Use those game reads to adjust the recommendation.</p>
+        <div class="big-tablewrap" style="margin-top:12px"><table aria-label="A to D goaltending depth tiers">
+          <thead><tr><th>Depth tier</th><th>Foot / body reference</th><th>When to use it</th><th>Trade-off</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A — Aggressive</strong></td><td>Feet outside the crease top (often about 2+ ft out)</td><td>Breakaways, partial breaks or early rush entries with low pass risk</td><td>Maximum angle coverage, but hardest to recover laterally</td></tr>
+            <tr><td><strong>B — Base</strong></td><td>Heels or blades on the top edge / crown of the crease</td><td>Default in-zone tracking and most point / slot shots</td><td>Balanced net coverage and push-off mobility</td></tr>
+            <tr><td><strong>C — Conservative</strong></td><td>Middle of the blue paint</td><td>Lateral pass threats, 2-on-1s, penalty kills or rebound recoveries</td><td>Faster cross-crease travel, but gives shooters more net</td></tr>
+            <tr><td><strong>D — Defensive</strong></td><td>On the goal line or post-hugging</td><td>Puck behind the net or tight wraparound / goal-line sequences</td><td>Protects short-side and backdoor seals, with minimal forward angle cut</td></tr>
+          </tbody>
+        </table></div>
+        <p class="big-note">A — Aggressive may be suggested for a central, direct shooting lane as a location-based teaching estimate. Confirm there is no lateral pass, screen or other coverage threat before challenging outside the crease.</p>
         </div>
-        <div class="big-actions"><button type="button" data-action="positioning-align">Move goalie to suggested position</button><button type="button" class="big-secondary" data-action="positioning-reset">Reset scenario</button></div>
         <p class="big-note" data-out="positioning-explanation">When you move the red puck, the blue G automatically moves to the suggested position. You can then drag the blue G manually to compare another position; the green T stays on the suggested target.</p>
       </div>
     </div>
-    <p class="big-note">Coaching note: this is a simplified top-down teaching visual. It demonstrates puck-to-net alignment and depth, not a universal exact position. Real positioning also depends on the goalie's stance, movement, screen, pass options, rebound situation and coaching system.</p>
+    <p class="big-note">Coaching note: this is a simplified top-down teaching visual. The target uses the A–D depth zones as a simplified location-based teaching estimate. A is outside the crease, B is at the top of the crease, C is in the blue paint, and D is on the goal line. Real depth also depends on the goalie's size, stance, movement, screens, pass options, rebound situation and coaching system.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -633,19 +647,22 @@ Paste this entire snippet into a WordPress Custom HTML block.
     bauer:{method:'Floor to centre of kneecap (FTK)',rows:[[12.5,13.5,'Youth S (20”)'],[13,14,'Youth M (22”)'],[13.5,14.5,'Youth L (24”)'],[14,15,'Junior S (26”)'],[15,16,'Junior M (28”)'],[16,18,'Junior L (30”)'],[15,17,'Intermediate XS (28”)'],[16,18,'Intermediate S (30”)'],[17.5,18.5,'Intermediate M (31”)'],[18,19,'Intermediate L (32”)'],[18,19,'Senior XS (32”)'],[19,20,'Senior S (33”)'],[19.5,20.5,'Senior M (34”)'],[20,21.5,'Senior L (35”)'],[21.5,22.5,'Senior XL (36”)'],[22.5,30,'Senior XXL (37”)']]},
     ccm:{method:'Floor to centre of kneecap (FTK)',rows:[[0,13,'20”'],[13,13.5,'21”'],[13.5,14,'22”'],[14,14.5,'23”'],[15,15.5,'24”'],[15.5,16,'26”'],[16,16.5,'28”'],[16.5,17,'29”'],[17,17.5,'30”'],[17.5,18,'31”'],[18.5,19.5,'32”'],[19.5,20.5,'33”'],[20.5,21.5,'34”'],[22,23,'35”'],[22.5,23.5,'36”'],[23.5,24.5,'37”']]},
     warrior:{method:'Ankle to centre of kneecap (ATK)',rows:[[0,12.75,'19”'],[12.75,13.75,'21”'],[13.75,14.75,'23”'],[14.75,15.75,'24”'],[15.75,16.75,'26”'],[16.75,17.75,'28”'],[17.75,18.25,'30”'],[18.25,18.75,'31”'],[18.75,19.25,'32”'],[19.25,19.75,'33”'],[19.75,20.25,'34”'],[20.25,20.75,'35”'],[20.75,21.25,'36”'],[21.25,21.75,'37”'],[21.75,25,'38”']]},
-    brians:{method:'Ankle to centre of kneecap (ATK)',rows:[[0,12,'21”'],[12,13.5,'23”'],[13.5,14.5,'25”'],[14.5,15.5,'27” +1'],[15.5,16,'29” +1'],[16,16.5,'30” +1'],[16.5,17,'31” +1'],[17,17.5,'32” +1'],[17.5,18,'33” +1'],[18,18.5,'34” +1'],[18,19,'35” +1'],[19,20,'36” +1'],[20,22,'37–38” +1']]},
-    true:{method:'Floor to centre of kneecap (FTK)',rows:[[18,18.5,'31”'],[19,19.5,'32”'],[20,20.5,'33”'],[21,21.5,'34”'],[22,22.5,'35”'],[22.5,23.5,'36”'],[23.5,25,'37”']]},
-    vaughn:{method:'Floor to centre of kneecap (FTK)',rows:[[12.99,13.58,'20”'],[13.39,14.17,'22”'],[13.78,14.57,'24”'],[14.96,16.14,'26”'],[15.35,16.54,'28”'],[16.93,17.72,'29–30”'],[17.32,18.50,'31–32”'],[19.69,20.87,'32”'],[20.47,21.65,'33”'],[21.65,22.64,'34”'],[22.44,23.62,'35”'],[23.62,25,'36”']]}
+    brians:{method:'Ankle to knee (ATK)',rows:[[17,11,8,'32” +1'],[17.5,11,9,'33” +1'],[18,11,10,'34” +1'],[18,12,10,'35” +1'],[19,12,10,'36” +1'],[19,13,10,'37” +1'],[20,13,10,'38” +1']]},
+    true:{method:'Floor to centre of kneecap (FTK)',rows:[[17,17.5,'30”'],[18,18.5,'31”'],[19,19.5,'32”'],[20,20.5,'33”'],[21,21.5,'34”'],[22,22.5,'35”'],[23,23.5,'36”'],[24,24.5,'37”'],[25,25.5,'38”']]},
+    vaughn:{method:'Floor to centre of kneecap (FTK)',rows:[[10.5,11.5,'20”'],[11.5,12.5,'22”'],[12.5,13.5,'24”'],[13.5,14.5,'26”'],[14.5,15.5,'28”'],[15.5,16.5,'29”'],[16.5,17.5,'30”'],[17.5,18.5,'31”'],[19.5,20.5,'32”'],[20.5,21.5,'33”'],[21.5,22.5,'34”'],[22.5,23.5,'35”'],[23.5,24.5,'36”']]}
   };
   function updatePadFields(){
     const brand=val('pad-brand'),general=brand==='general';
     $('[data-pad-general]').classList.toggle('big-hidden',!general);
+    $('[data-pad-brians]').classList.toggle('big-hidden',brand!=='brians');
     $('[data-v="pad-measure"]').parentElement.classList.toggle('big-hidden',general);
-    const info={bauer:'Measure floor to the centre of the kneecap, bare foot flat, knee slightly bent.',ccm:'Measure floor (bare foot) to the middle of the kneecap, knee slightly bent.',warrior:'Measure ankle bone to the centre of the kneecap with a slight bend in the knee.',brians:'Measure ankle to the centre of the kneecap with the leg slightly bent.',true:'Measure floor to the centre of the kneecap.',vaughn:'Measure floor to the centre of the kneecap. Confirm the model-specific chart before buying.'};
+    const measureLabel=$('[data-v="pad-measure"]').parentElement;
+    measureLabel.firstChild.textContent=brand==='brians'?'Brian’s ankle-to-knee measurement (inches)':'Measurement (inches)';
+    const info={bauer:'Measure floor to the centre of the kneecap, bare foot flat, knee slightly bent.',ccm:'Measure floor (bare foot) to the middle of the kneecap, knee slightly bent.',warrior:'Measure ankle bone to the centre of the kneecap with a slight bend in the knee.',brians:'Brian’s chart uses three inputs: ankle-to-knee (ATK), knee-centre to desired thigh height, and goalie skate size. Enter all three for a chart-based recommendation.',true:'Measure floor to the centre of the kneecap, bare foot flat.',vaughn:'Measure floor to the centre of the kneecap, bare foot flat, knee slightly bent.'};
     $('[data-pad-instructions]').textContent=general?'General estimate: measure the boot, instep-to-knee, and desired knee-to-thigh rise separately.':info[brand];
     out('pad-size','—');out('pad-method','—');err('pads','');
   }
-  $('[data-v="pad-brand"]').addEventListener('change',updatePadFields);
+  $('[data-v="pad-brand"]').addEventListener('change',()=>{updatePadFields();calcPads();});
   function calcPads(){
     const brand=val('pad-brand');let size='—',method='—';
     if(brand==='general'){
@@ -657,12 +674,41 @@ Paste this entire snippet into a WordPress Custom HTML block.
       const m=num('pad-measure'),chart=padCharts[brand];
       if(m===null){out('pad-size','—');out('pad-method','—');err('pads','');return}
       if(!Number.isFinite(m)||m<=0){err('pads','Enter a measurement greater than zero.');return}
-      const matches=chart.rows.filter(r=>m>=r[0]&&m<=r[1]);
-      size=matches.length?matches.map(r=>r[2]).join(' / '):'No direct chart match — check manufacturer sizing';method=m.toFixed(1)+'” — '+chart.method;
+      if(brand==='brians'){
+        const rise=num('pad-brians-rise'),skate=num('pad-brians-skate');
+        if(rise===null||skate===null){out('pad-size','—');out('pad-method','—');err('pads','For Brian’s, enter ATK, thigh-rise measurement, and skate size to use its chart.');return}
+        if(!Number.isFinite(rise)||rise<=0||!Number.isFinite(skate)||skate<=0){err('pads','Enter valid thigh-rise and skate-size measurements greater than zero.');return}
+        const chosen=chart.rows.reduce((best,row)=>{
+          const score=Math.abs(m-row[0])*3+Math.abs(rise-row[1])*2+Math.abs(skate-row[2]);
+          const bestScore=Math.abs(m-best[0])*3+Math.abs(rise-best[1])*2+Math.abs(skate-best[2]);
+          return score<bestScore?row:best;
+        },chart.rows[0]);
+        size=chosen[3];
+        method=m.toFixed(1)+'” ATK, '+rise.toFixed(1)+'” thigh rise, skate size '+skate+'; closest published Brian’s chart combination: '+chosen[0]+'” ATK / '+chosen[1]+'” rise / skate '+chosen[2];
+        if(m!==chosen[0]||rise!==chosen[1]||skate!==chosen[2]) size+=' (closest chart match)';
+      } else {
+        const matches=chart.rows.filter(r=>m>=r[0]&&m<=r[1]);
+        if(matches.length){
+          const chosen=matches.reduce((best,row)=>{
+            const mid=(row[0]+row[1])/2, bestMid=(best[0]+best[1])/2;
+            const width=row[1]-row[0],bestWidth=best[1]-best[0];
+            return (width<bestWidth || (width===bestWidth && Math.abs(m-mid)<Math.abs(m-bestMid)))?row:best;
+          },matches[0]);
+          size=chosen[2];
+        } else {
+          const nearest=chart.rows.reduce((best,row)=>{
+            const distance=m<row[0]?row[0]-m:m>row[1]?m-row[1]:0;
+            const bestDistance=m<best[0]?best[0]-m:m>best[1]?m-best[1]:0;
+            return distance<bestDistance?row:best;
+          },chart.rows[0]);
+          size=nearest[2]+' (closest chart size)';
+        }
+        method=m.toFixed(1)+'” — '+chart.method;
+      }
     }
     err('pads','');out('pad-size',size);out('pad-method',method);
   }
-  ['pad-measure','pad-boot','pad-instep','pad-thigh'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcPads));
+  ['pad-measure','pad-brians-rise','pad-brians-skate','pad-boot','pad-instep','pad-thigh'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcPads));
   updatePadFields();
 
   root.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
@@ -762,22 +808,64 @@ Paste this entire snippet into a WordPress Custom HTML block.
     const ageValue=$('[data-v="stick-age"]').value,ftValue=$('[data-v="stick-feet"]').value,inchValue=$('[data-v="stick-inches"]').value,age=Number(ageValue),ft=Number(ftValue),inch=Number(inchValue),brand=$('[data-v="stick-brand"]').value,cur=num('stick-current');
     const h=ft*12+inch;
     if(!ageValue||!ftValue||inchValue===''||!brand||h<36||h>84){out('stick-category','Complete the fields above');out('stick-size','—');out('stick-brand-note','—');out('stick-fit','Select age, height and brand');return;}
-    let category,range;
-    if(h<=48){category='Youth / Junior';range='20–22”';}
-    else if(h<=54){category='Junior / Intermediate';range='22–23”';}
-    else if(h<=60){category='Intermediate';range='23–24”';}
-    else if(h<=65){category='Intermediate / Senior';range='24–25”';}
-    else if(h<=73){category='Senior';range='25–26”';}
-    else {category='Senior';range='26–27”';}
-    // Age is used as a cross-check only; height remains the main screening input.
-    let ageNote='Age is a guide only; use height and the on-ice fit check to choose.';
-    if(age<=8&&h>52) ageNote='This goalie is tall for the typical youth age band. Choose by fit, not age label.';
-    if(age>=14&&h<60) ageNote='This goalie may still fit an intermediate stick. Do not size up based on age alone.';
-    let brandNote=brand==='Warrior'?'Warrior paddle markings may differ from other brands. Confirm the exact model measurement; do not automatically add or subtract an inch.':brand+' selected. Check the exact model chart because printed paddle numbers are not perfectly interchangeable between brands.';
-    out('stick-category',category+' (starting point)');
-    out('stick-size',range+' paddle');
-    out('stick-brand-note',brandNote+' '+ageNote);
-    out('stick-fit',cur?'Current '+cur+'” paddle: compare with the suggested range and test adjacent sizes.':'Try both ends of the range with full gear and goalie skates.');
+    if(brand==='Other / not sure'){out('stick-category','Use the exact stick model chart');out('stick-size','No brand-specific size available');out('stick-brand-note','A reliable manufacturer-specific chart is not selected. Check the stick maker’s current chart rather than applying another brand’s measurements.');out('stick-fit','In full gear and skates, the blade should lie flat and the blocker should sit naturally beside the pad.');return;}
+    // Chart rows are deliberately brand-specific. Height bands and paddle markings are not converted across brands.
+    const charts={
+      'Bauer':[
+        {min:0,max:50,ageMax:6,size:20,cat:'Youth'},
+        {min:48,max:52,ageMin:7,ageMax:8,size:21,cat:'Junior'},
+        {min:52,max:54,ageMin:7,ageMax:8,size:22,cat:'Junior'},
+        {min:54,max:57,ageMin:9,ageMax:14,size:23,cat:'Intermediate'},
+        {min:57,max:65,ageMin:9,ageMax:14,size:24,cat:'Intermediate'},
+        {min:66,max:73,ageMin:14,size:24,cat:'Senior'},
+        {min:66,max:73,ageMin:14,size:25,cat:'Senior',seniorChoice:true},
+        {min:66,max:73,ageMin:14,size:26,cat:'Senior',seniorChoice:true},
+        {min:66,max:73,ageMin:14,size:27,cat:'Senior',seniorChoice:true}
+      ],
+      'CCM':[
+        {min:45,max:57,ageMin:6,ageMax:12,size:21,cat:'Junior'},
+        {min:45,max:57,ageMin:6,ageMax:12,size:23,cat:'Intermediate',overlap:true},
+        {min:54,max:64,ageMin:11,ageMax:16,size:24,cat:'Senior'},
+        {min:65,max:84,ageMin:14,size:25,cat:'Senior'},
+        {min:65,max:84,ageMin:14,size:26,cat:'Senior',seniorChoice:true},
+        {min:65,max:84,ageMin:14,size:27,cat:'Senior',seniorChoice:true}
+      ],
+      'Warrior':[
+        {min:54,max:64,ageMin:11,ageMax:16,size:23,cat:'Intermediate'},
+        {min:65,max:84,ageMin:14,size:24,cat:'Senior'},
+        {min:65,max:84,ageMin:14,size:25,cat:'Senior',seniorChoice:true},
+        {min:65,max:84,ageMin:14,size:26,cat:'Senior',seniorChoice:true}
+      ],
+      'True':[
+        {min:45,max:57,ageMin:6,ageMax:12,size:21,cat:'Junior'},
+        {min:54,max:64,ageMin:11,ageMax:16,size:24,cat:'Intermediate'},
+        {min:65,max:84,ageMin:14,size:25,cat:'Senior'},
+        {min:65,max:84,ageMin:14,size:26,cat:'Senior',seniorChoice:true},
+        {min:65,max:84,ageMin:14,size:27,cat:'Senior',seniorChoice:true}
+      ]
+    };
+    const rows=charts[brand]||[];
+    let matches=rows.filter(r=>h>=r.min&&h<=r.max&&(r.ageMin===undefined||age>=r.ageMin)&&(r.ageMax===undefined||age<=r.ageMax));
+    if(!matches.length){
+      // If age and height do not fit a printed band together, use the closest height band and clearly flag the mismatch.
+      matches=rows.slice().sort((a,b)=>Math.min(Math.abs(h-a.min),Math.abs(h-a.max))-Math.min(Math.abs(h-b.min),Math.abs(h-b.max)));
+      if(matches.length) matches=[matches[0]];
+    }
+    if(!matches.length){out('stick-category','No chart match');out('stick-size','Check manufacturer chart');out('stick-brand-note','The selected brand chart does not provide a clear match for this age and height.');out('stick-fit','Try the stick in full gear with skates on and confirm with a goalie equipment specialist.');return;}
+    // When a chart lists several senior paddle lengths for the same band without further height guidance,
+    // use the smallest listed size as the conservative starting point and explain the chart limitation.
+    const chosen=matches.slice().sort((a,b)=>a.size-b.size)[0];
+    const category=chosen.cat;
+    const chartHasSeniorChoices=matches.some(r=>r.seniorChoice);
+    const mismatch=!(h>=chosen.min&&h<=chosen.max)|| (chosen.ageMin!==undefined&&age<chosen.ageMin)||(chosen.ageMax!==undefined&&age>chosen.ageMax);
+    out('stick-category',category+' — '+brand);
+    out('stick-size',chosen.size+'” paddle');
+    let note=brand+' chart starting point for '+chosen.min+'–'+chosen.max+' inches of goalie height.';
+    if(chartHasSeniorChoices) note+=' The chart lists multiple senior paddle lengths for this height band without assigning a separate height to each; the smallest listed senior option is shown as the starting point.';
+    if(mismatch) note+=' Your age/height combination falls outside a clearly matching age-and-height row, so this is the nearest chart band—not a definitive fit.';
+    note+=' Confirm the current chart for the exact model.';
+    out('stick-brand-note',note);
+    out('stick-fit',cur?'Current '+cur+'” paddle entered. Compare its fit in stance with the '+chosen.size+'” chart starting point; do not assume the printed numbers are identical across brands.':'Try the '+chosen.size+'” paddle in full gear and goalie skates. The blade should lie flat on the ice and the blocker should sit naturally beside the leg pad.');
   });
   function calcPeriods(){let totalS=0,totalG=0,vals=[];for(let i=1;i<=3;i++){let sh=num('p'+i+'-shots'),ga=num('p'+i+'-goals');if(sh===null&&ga===null){out('p'+i+'-pct','—');continue;}if(!Number.isInteger(sh)||!Number.isInteger(ga)||sh<0||ga<0||ga>sh){err('periods','Enter whole-number shots and goals for each period; goals cannot exceed shots.');return;}totalS+=sh;totalG+=ga;vals.push({i,p:sh?(sh-ga)/sh:null});out('p'+i+'-pct',pct(sh-ga,sh));}err('periods','');out('period-total',totalS?pct(totalS-totalG,totalS):'—');let valid=vals.filter(x=>x.p!==null).sort((a,b)=>a.p-b.p);out('period-low',valid.length?(['','1st','2nd','3rd'][valid[0].i]+' period ('+(valid[0].p*100).toFixed(1)+'%)'):'—');}
   ['p1-shots','p1-goals','p2-shots','p2-goals','p3-shots','p3-goals'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcPeriods));
@@ -793,9 +881,39 @@ Paste this entire snippet into a WordPress Custom HTML block.
     const goal={x:300,y:380}, posts=[{x:258,y:380},{x:342,y:380}];
     let p={x:300,y:100}, g={x:340,y:330}, dragging=null;
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-    function suggestedDepth(){const distance=Math.hypot(goal.x-p.x,goal.y-p.y);return Math.round(clamp(30+(distance-55)*0.32,25,100)/5)*5;}
-    function recommended(){const dx=goal.x-p.x,dy=goal.y-p.y,len=Math.hypot(dx,dy)||1,d=suggestedDepth();return {x:clamp(goal.x-dx/len*d,30,570),y:clamp(goal.y-dy/len*d,55,365)};}
-    function angle(a,b,c){const v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};const dot=v1.x*v2.x+v1.y*v2.y;return Math.acos(clamp(dot/(Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y)), -1,1))*180/Math.PI;}
+    function depthTier(){
+      // A–D are approximate teaching zones. Distance is the primary depth
+      // cue: a distant puck generally allows the goalie to challenge farther
+      // out. Angle refines the recommendation but must not automatically
+      // force a distant, wide puck into Conservative depth.
+      const dx=Math.abs(p.x-goal.x), dy=goal.y-p.y;
+      const distance=Math.hypot(dx,dy);
+      const angleFromCentre=Math.atan2(dx,Math.max(1,dy))*180/Math.PI;
+      if(p.y>=350) return 'D';
+      // Tight goal-line / very close wide threats require a deeper position.
+      if(distance<72 && angleFromCentre>=32) return 'D';
+      // Conservative is reserved for genuinely close lateral threats, not
+      // simply any puck that happens to be wide.
+      if(distance<118 && angleFromCentre>=38) return 'C';
+      // A distant direct threat is a good location-based cue to challenge.
+      // Very wide angles are kept at Base because puck location alone cannot
+      // tell us whether a lateral pass is developing.
+      if(distance>=205 && angleFromCentre<=48) return 'A';
+      // At medium range, challenge only when the lane is fairly central.
+      if(distance>=145 && distance<205 && angleFromCentre<=24) return 'A';
+      return 'B';
+    }
+    function suggestedDepth(){
+      const tier=depthTier();
+      // Approximate marker distances from the goal line in this schematic:
+      // A = outside crease, B = top of crease, C = middle paint, D = goal line.
+      return ({A:84,B:56,C:28,D:4})[tier];
+    }
+    function recommended(){
+      const dx=p.x-goal.x,dy=p.y-goal.y,len=Math.hypot(dx,dy)||1,d=suggestedDepth();
+      return {x:clamp(goal.x+dx/len*d,30,570),y:clamp(goal.y+dy/len*d,286,378)};
+    }
+        function angle(a,b,c){const v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};const dot=v1.x*v2.x+v1.y*v2.y;return Math.acos(clamp(dot/(Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y)), -1,1))*180/Math.PI;}
     function labelLocation(){if(p.y>255)return p.x<250?'Left goal-line area':p.x>350?'Right goal-line area':'Low slot';if(p.y>175)return p.x<240?'Left circle':p.x>360?'Right circle':'Slot';return p.x<220?'Left point / wing':p.x>380?'Right point / wing':'High slot';}
     function update(){const r=recommended();
       puck.setAttribute('cx',p.x);puck.setAttribute('cy',p.y);goalie.setAttribute('cx',g.x);goalie.setAttribute('cy',g.y);const goalieLabel=$('[data-goalie-label]');goalieLabel.setAttribute('x',g.x);goalieLabel.setAttribute('y',g.y+5);target.setAttribute('cx',r.x);target.setAttribute('cy',r.y);const targetLabel=$('[data-recommended-label]');targetLabel.setAttribute('x',r.x);targetLabel.setAttribute('y',r.y+5);
@@ -803,8 +921,10 @@ Paste this entire snippet into a WordPress Custom HTML block.
       $('[data-angle-centre]').setAttribute('x1',p.x);$('[data-angle-centre]').setAttribute('y1',p.y);$('[data-angle-centre]').setAttribute('x2',goal.x);$('[data-angle-centre]').setAttribute('y2',goal.y);
       const a=angle(posts[0],p,posts[1]),ga=angle(posts[0],g,posts[1]),err=Math.hypot(g.x-r.x,g.y-r.y);
       $('[data-goalie-left]').setAttribute('x1',g.x);$('[data-goalie-left]').setAttribute('y1',g.y);$('[data-goalie-right]').setAttribute('x1',g.x);$('[data-goalie-right]').setAttribute('y1',g.y);
-      out('positioning-location',labelLocation());out('positioning-angle',a.toFixed(1)+'°');out('positioning-goalie-angle',ga.toFixed(1)+'°');out('positioning-check',err<13?'Aligned':err<30?'Slight adjustment':'Outside target line');out('positioning-depth-value',suggestedDepth()+' units');
-      out('positioning-explanation',err<13?'The blue goalie marker is on the green suggested target. Now check stance, hands, and readiness for the next play.':'The blue goalie marker is '+(err<30?'slightly':'noticeably')+' away from the green target. Drag the blue G toward the green T, or use “Move goalie to suggested position.”');
+      const tier=depthTier();
+      const depthLabel=({A:'A — Aggressive',B:'B — Base',C:'C — Conservative',D:'D — Defensive'})[tier];
+      out('positioning-location',labelLocation());out('positioning-angle',a.toFixed(1)+'°');out('positioning-goalie-angle',ga.toFixed(1)+'°');out('positioning-check',err<13?'Aligned':err<30?'Slight adjustment':'Outside target line');out('positioning-depth-value',depthLabel);
+      out('positioning-explanation',err<13?'The blue goalie marker is on the green suggested target. Now check stance, hands, and readiness for the next play.':'The blue goalie marker is '+(err<30?'slightly':'noticeably')+' away from the green target. Drag the blue G toward the green T to compare your positioning.');
     }
     function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return {x:clamp(q.x,30,570),y:clamp(q.y,30,365)};}
     // Handle drags from the SVG itself so pointer capture remains reliable
@@ -829,54 +949,70 @@ Paste this entire snippet into a WordPress Custom HTML block.
     svg.addEventListener('pointercancel',stopDrag);
     svg.addEventListener('lostpointercapture',stopDrag);
     svg.addEventListener('click',e=>{if(e.target===svg||e.target.tagName==='rect'||e.target.tagName==='path'){p=point(e);g=recommended();update();}});
-    $('[data-action="positioning-align"]').addEventListener('click',()=>{g=recommended();update();});
     $('[data-action="positioning-reset"]').addEventListener('click',()=>{p={x:300,y:100};const r=recommended();g={x:clamp(r.x+40,30,570),y:r.y};update();});
     update();
   })();
 
+  const sharpeningOrder=['3/8','1/2','5/8','3/4','7/8'];
   const sharpeningGuide={
-    '3/8':{depth:'Very deep',bite:'Very high',glide:'Lower',title:'Maximum grip and edge bite',text:'A deep hollow gives the edges a strong feel on the ice. It can help with powerful push-offs and holding an edge, but may feel grabby and create more resistance during shuffles and lateral slides.'},
-    '1/2':{depth:'Deep',bite:'High',glide:'Moderate to lower',title:'Strong grip with some glide',text:'A deeper, grip-focused option for confident edge engagement. It may feel more resistant during lateral movement than a shallower hollow.'},
-    '5/8':{depth:'Medium',bite:'Moderate',glide:'Moderate',title:'Balanced feel',text:'A middle-ground starting point that offers useful edge grip without feeling as aggressive as a deeper hollow.'},
-    '3/4':{depth:'Shallow',bite:'Moderate to lower',glide:'Higher',title:'More glide, less bite',text:'Can make shuffles, crease movements and lateral slides feel smoother, while requiring good edge control to generate strong pushes.'},
-    '7/8':{depth:'Very shallow',bite:'Lower',glide:'High',title:'Glide-focused',text:'A flatter hollow can make lateral movements and small adjustments feel smoother, but provides less bite for hard pushes and sharp stops.'},
-    '1':{depth:'Extremely shallow',bite:'Low',glide:'Very high',title:'Maximum glide focus',text:'This flatter option emphasizes glide and a less grabby feel. Reduced bite can make powerful push-offs, stopping and holding edges feel less secure.'}
+    '3/8':{depth:'Very deep',bite:'Very high',glide:'Lower',text:'Strong grip; can feel grabby and create more resistance during lateral slides.'},
+    '1/2':{depth:'Deep',bite:'High',glide:'Moderate–lower',text:'More edge bite for strong pushes and holds, with added resistance during slides.'},
+    '5/8':{depth:'Medium',bite:'Moderate',glide:'Moderate',text:'A common middle-ground balance of edge grip and glide.'},
+    '3/4':{depth:'Shallow',bite:'Moderate–lower',glide:'Higher',text:'Less bite and more glide; can make shuffles and lateral slides feel smoother.'},
+    '7/8':{depth:'Very shallow',bite:'Lower',glide:'High',text:'Glide-focused, with less bite for hard pushes and sharp stops.'}
   };
   function updateSharpeningContext(){
     const age=val('sharpening-age'), weight=val('sharpening-weight'), experience=val('sharpening-experience');
+    const current=val('sharpening-current'), goal=val('sharpening-goal')||'balanced';
     const notes=[];
-    if(age==='U9'||age==='U11') notes.push('For younger goalies, prioritize comfort, balance and learning clean skating mechanics. Age alone is not a reason to choose more or less bite.');
-    else if(age==='U13'||age==='U15') notes.push('During growth and strength changes, reassess how the goalie moves rather than relying on age-group rules.');
-    else if(age==='U18'||age==='JuniorAdult') notes.push('Older age does not automatically call for a deeper hollow; skating technique and preferred feel matter more.');
-    if(weight==='under90'||weight==='90to119') notes.push('A lighter goalie may find a slightly shallower hollow easier to glide and move laterally on.');
-    else if(weight==='150plus') notes.push('A heavier goalie may engage the edges more readily, so a slightly shallower option may still provide enough bite.');
-    else if(weight==='120to149') notes.push('This middle weight range is a useful place to start with a balanced hollow and adjust based on on-ice feel.');
-    if(experience==='new') notes.push('For a newer goalie, prioritize predictable movement and avoid making a large change in edge bite all at once.');
-    else if(experience==='developing') notes.push('With developing edge control, start with a balanced option and assess pushes, stops, shuffles and recoveries.');
-    else if(experience==='experienced') notes.push('An experienced goalie can fine-tune toward more bite or more glide based on skating style and preference.');
+    let base='5/8';
+    if(weight==='under90') base='3/4';
+    else if(weight==='90to119') base='3/4';
+    else if(weight==='120to149') base='5/8';
+    else if(weight==='150plus') base='5/8';
+    if(age==='U9'||age==='U11') notes.push('For younger goalies, prioritize comfort, balance and learning clean skating mechanics; age alone should not dictate a hollow.');
+    else if(age==='U13'||age==='U15') notes.push('During growth and strength changes, reassess the goalie’s actual movement and comfort rather than relying on age-group rules.');
+    else if(age==='U18'||age==='JuniorAdult') notes.push('Age is context only; strength, technique and preferred feel matter more than the age label.');
+    if(weight==='under90'||weight==='90to119') notes.push('The lighter weight band is used as a cautious glide-oriented starting reference, not a fixed rule.');
+    else if(weight==='150plus') notes.push('The higher weight band is used as a cautious starting reference for edge engagement; it does not guarantee a particular hollow will feel right.');
+    else if(weight==='120to149') notes.push('The middle weight band starts near a balanced hollow.');
+    if(experience==='new') notes.push('For a newer goalie, prioritize predictable movement and avoid large changes in edge bite. When no current hollow is known, the estimate is kept at a conservative middle-ground or shallower option.');
+    else if(experience==='developing') notes.push('With developing edge control, test small changes and assess pushes, stops, shuffles and recoveries. Experience is a coaching consideration, not a reliable reason by itself to prescribe a deeper or shallower hollow.');
+    else if(experience==='experienced') notes.push('An experienced goalie can fine-tune based on skating style and the feel they want. A higher experience level does not automatically mean a deeper hollow is better.');
 
-    let recommendation='5/8', reason='A balanced 5/8” hollow is the general starting suggestion when there is not enough information to justify moving shallower or deeper.';
-    if(weight==='under90'||weight==='90to119'){
-      recommendation=(experience==='experienced'?'3/4':'5/8');
-      reason=experience==='experienced'?'The lighter weight range and confident edge control make 3/4” a reasonable glide-focused starting test.':'For a lighter goalie who is newer or still developing edge control, 5/8” is a balanced starting point rather than jumping straight to a very shallow hollow.';
-    } else if(weight==='150plus'){
-      recommendation=(experience==='experienced'?'3/4':'5/8');
-      reason=experience==='experienced'?'The higher weight range can help engage the edges, and confident edge control makes 3/4” a reasonable glide-focused starting test.':'Start at 5/8” and assess edge security before considering a shallower hollow.';
-    } else if(experience==='new'||experience==='developing'){
-      recommendation='5/8';
-      reason='A balanced 5/8” hollow is a sensible starting point while skating and edge-control skills are developing.';
-    } else if(experience==='experienced'){
-      recommendation='5/8';
-      reason='With no strong weight-based reason to shift the recommendation, 5/8” is a balanced starting point. An experienced goalie can fine-tune from there.';
-    }
+    let targetIndex=sharpeningOrder.indexOf(base);
+    if(goal==='grip') targetIndex=Math.max(0,targetIndex-1);
+    if(goal==='glide') targetIndex=Math.min(sharpeningOrder.length-1,targetIndex+1);
+    if(experience==='new' && !current && goal==='balanced') targetIndex=Math.max(targetIndex, sharpeningOrder.indexOf('5/8'));
+    let recommendation=sharpeningOrder[targetIndex];
+    let reason='With no current hollow selected, this is a conservative starting estimate based on the weight range and the selected skating context. Age is considered in the explanation, not treated as a standalone sizing rule.';
+    if(current){
+      const currentIndex=sharpeningOrder.indexOf(current);
+      const safeCurrentIndex=currentIndex<0?sharpeningOrder.indexOf('7/8'):currentIndex;
+      let nextIndex=safeCurrentIndex;
+      if(goal==='grip') nextIndex=Math.max(0,safeCurrentIndex-1);
+      else if(goal==='glide') nextIndex=Math.min(sharpeningOrder.length-1,safeCurrentIndex+1);
+      else nextIndex=currentIndex;
+      // A known current hollow plus the stated feel is the most useful basis for a small test change.
+      // Experience informs the coaching advice; it should not override the player's known baseline.
+      recommendation=sharpeningOrder[nextIndex];
+      reason=goal==='grip'?(recommendation===current?'The current hollow is already at the deepest option in this guide. Keep it and assess edge security before considering any further change.':'Try one step deeper than the current '+current+'” hollow to seek more bite. Test it before making another change.'):
+        goal==='glide'?(recommendation===current?'The current hollow is already at the shallowest option in this guide. Keep it and assess glide before considering any further change.':'Try one step shallower than the current '+current+'” hollow to seek more glide and easier lateral movement. Test it before making another change.'):
+        'With a balanced goal selected, keep the current '+current+'” hollow as the baseline rather than changing it without a specific reason.';
+    } else if(goal==='grip') reason='Based on the selected weight band and a preference for more grip, this suggests a slightly deeper starting point. If the goalie has a known current hollow, enter it to limit the change to one step.';
+    else if(goal==='glide') reason='Based on the selected weight band and a preference for more glide, this suggests a slightly shallower starting point. If the goalie has a known current hollow, enter it to limit the change to one step.';
+
     const g=sharpeningGuide[recommendation];
-    out('sharpening-selected',recommendation+'” ROH');out('sharpening-bite',g.bite);out('sharpening-glide',g.glide);out('sharpening-reason',reason);
-    root.querySelectorAll('[data-roh]').forEach(row=>{row.style.background=row.dataset.roh===recommendation?'#eaf4fa':'';row.style.fontWeight=row.dataset.roh===recommendation?'700':'';});
+    out('sharpening-selected',recommendation+'” ROH');out('sharpening-bite',g.bite);out('sharpening-glide',g.glide);out('sharpening-reason',reason+' '+g.text);
+    root.querySelectorAll('[data-roh]').forEach(row=>{const selected=row.dataset.roh===recommendation;row.style.background=selected?'#eaf4fa':'';row.style.fontWeight=selected?'700':'';row.setAttribute('aria-current',selected?'true':'false');});
     const box=$('[data-out="sharpening-age-advice"]');
-    box.innerHTML='<strong>Why this was suggested</strong>'+(notes.length?'<ul style="margin:8px 0 0;padding-left:20px">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'<p>Complete any of the optional inputs to add context to the suggestion. The default recommendation is a balanced starting point.</p>')+'<p class="big-note">This is a general starting suggestion, not a prescription. Blade profile, ice conditions, strength, technique and personal preference all affect feel. Change one step at a time and confirm with a qualified skate sharpener or goalie coach.</p>';
+    const experienceNote=current
+      ? '<p class="big-note">Why changing experience may not change the number: because you supplied a current hollow, the calculator keeps that as the baseline and follows the selected goal by at most one step. Experience changes the coaching guidance, not the number. This avoids pretending that experience alone determines blade bite.</p>'
+      : '<p class="big-note">With no current hollow entered, weight provides a rough starting reference. A newer goalie is kept toward a conservative middle-ground option; developing or experienced status adds guidance but does not automatically prescribe more or less bite.</p>';
+    box.innerHTML='<strong>Why this was suggested</strong>'+(notes.length?'<ul style="margin:8px 0 0;padding-left:20px">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'<p>Age, weight and experience are optional context. Add them for more relevant guidance, but they do not all change the suggested number.</p>')+experienceNote+'<p class="big-note">The current hollow and desired feel drive the one-step adjustment when a current hollow is supplied. Weight helps set an initial estimate when it is not. Age is contextual and should never override how the goalie actually moves. These are practical starting estimates, not manufacturer-prescribed or medically validated rules.</p>';
   }
-  ['sharpening-age','sharpening-weight','sharpening-experience'].forEach(key=>{
-    const el=$('[data-v="'+key+'"]'); if(el) el.addEventListener('change',updateSharpeningContext);
+  ['sharpening-current','sharpening-goal','sharpening-age','sharpening-weight','sharpening-experience'].forEach(key=>{
+    const el=$('[data-v="'+key+'"]'); if(el){el.addEventListener('change',updateSharpeningContext);el.addEventListener('input',updateSharpeningContext);}
   });
   updateSharpeningContext();
 
