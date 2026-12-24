@@ -42,7 +42,7 @@
   background-image: repeating-linear-gradient(135deg, transparent, transparent 12px, #8bd5ff 13px, transparent 14px);
   pointer-events: none;
 }
-.big-banner-content { position: relative; z-index: 1; }
+.big-banner-content { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 22px; box-sizing: border-box; }
 .big-banner-brand { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #55baff; margin-bottom: 12px; }
 .big-banner h1 { font-size: clamp(30px, 5vw, 58px); line-height: 1; font-weight: 800; font-style: italic; text-transform: uppercase; margin: 0; color: #fff; }
 .big-banner-highlight { display: inline-block; background: #1599e8; color: #061629; padding: 8px 22px; margin-top: 12px; font-size: clamp(24px, 4vw, 42px); font-weight: 900; font-style: italic; letter-spacing: 8px; }
@@ -178,10 +178,12 @@ Paste this entire snippet into a WordPress Custom HTML block.
       color:#FFFFFF!important;
     }
 
-/* CENTER NAVIGATION BUTTONS */
+/* LEFT-ALIGNED MAIN NAVIGATION BUTTONS */
 #big-goalie-toolkit .big-nav {
     display: flex;
-    justify-content: center;
+    padding-left: 22px;
+    padding-right: 22px;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
@@ -212,7 +214,6 @@ Paste this entire snippet into a WordPress Custom HTML block.
     #big-goalie-toolkit .big-back-to-menu .big-back-arrow{font-size:17px;line-height:1}
     #big-goalie-toolkit .big-back-to-menu:focus-visible{outline:2px solid #004DA7;outline-offset:3px}
 
-    @media print{#big-goalie-toolkit .big-nav,#big-goalie-toolkit button{display:none!important}#big-goalie-toolkit .big-tool{break-inside:avoid}}
   </style>
 
   <nav class="big-nav" id="toolkit-menu" aria-label="Calculator navigation">
@@ -227,6 +228,7 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <button type="button" data-jump="stick">Stick Sizing</button>
     <button type="button" data-jump="periods">Period Splits</button>
     <button type="button" data-jump="gsax">GSAx &amp; Danger Zones</button>
+    <button type="button" data-jump="sharpening">Skate Sharpening</button>
   </nav>
 
   <section class="big-tool" id="big-save">
@@ -473,6 +475,67 @@ Paste this entire snippet into a WordPress Custom HTML block.
 
 
 
+  <section class="big-tool" id="big-sharpening">
+    <h3>12. Goalie Skate Sharpening Guide</h3>
+    <p class="big-desc">Enter the goalie’s age group, approximate weight and skating experience. The guide will suggest a starting radius of hollow (ROH), then show how every available sharpening depth compares.</p>
+    <div class="big-grid">
+      <label for="goalie-sharpening-age">Age group
+        <select id="goalie-sharpening-age" data-v="sharpening-age">
+          <option value="">Select age group (optional)</option>
+          <option value="U9">U9 and under</option>
+          <option value="U11">U11</option>
+          <option value="U13">U13</option>
+          <option value="U15">U15</option>
+          <option value="U18">U18</option>
+          <option value="JuniorAdult">Junior / Adult</option>
+        </select>
+      </label>
+      <label for="goalie-sharpening-weight">Approximate body weight
+        <select id="goalie-sharpening-weight" data-v="sharpening-weight">
+          <option value="">Select weight (optional)</option>
+          <option value="under90">Under 90 lb</option>
+          <option value="90to119">90–119 lb</option>
+          <option value="120to149">120–149 lb</option>
+          <option value="150plus">150 lb or more</option>
+        </select>
+      </label>
+      <label for="goalie-sharpening-experience">Skating / edge-control experience
+        <select id="goalie-sharpening-experience" data-v="sharpening-experience">
+          <option value="">Select experience (optional)</option>
+          <option value="new">Newer goalie / developing skating skills</option>
+          <option value="developing">Developing edge control</option>
+          <option value="experienced">Experienced / confident edge control</option>
+        </select>
+      </label>
+      <div class="big-results" aria-live="polite" style="grid-column:1/-1">
+        <div class="big-result"><span>Suggested starting hollow</span><strong class="big-highlight" data-out="sharpening-selected">5/8” ROH</strong></div>
+        <div class="big-result"><span>Edge bite</span><strong data-out="sharpening-bite">—</strong></div>
+        <div class="big-result"><span>Glide</span><strong data-out="sharpening-glide">—</strong></div>
+        <p data-out="sharpening-reason" style="margin:8px 0 0">The suggestion will update as you enter the goalie’s details.</p>
+      </div>
+    </div>
+    <h4 style="margin:20px 0 6px">Radius of Hollow Comparison</h4>
+    <p class="big-note">A larger ROH number is a shallower hollow: less edge bite and more glide. A smaller number is deeper: more bite and less glide.</p>
+    <div class="big-tablewrap">
+      <table aria-label="Goalie skate sharpening depth comparison">
+        <thead><tr><th>Radius of hollow</th><th>Depth</th><th>Edge bite</th><th>Glide</th><th>General feel / attributes</th></tr></thead>
+        <tbody data-out="sharpening-table">
+          <tr data-roh="3/8"><td>3/8&quot;</td><td>Very deep</td><td>Very high</td><td>Lower</td><td>Strong grip; can feel grabby and create more resistance during lateral slides.</td></tr>
+          <tr data-roh="1/2"><td>1/2&quot;</td><td>Deep</td><td>High</td><td>Moderate to lower</td><td>Strong edge engagement for pushes and recoveries, with more resistance than shallower options.</td></tr>
+          <tr data-roh="5/8"><td>5/8&quot;</td><td>Medium</td><td>Moderate</td><td>Moderate</td><td>Middle-ground balance of edge grip and glide.</td></tr>
+          <tr data-roh="3/4"><td>3/4&quot;</td><td>Shallow</td><td>Moderate to lower</td><td>Higher</td><td>Smoother lateral movement and less resistance; requires reliable edge control.</td></tr>
+          <tr data-roh="7/8"><td>7/8&quot;</td><td>Very shallow</td><td>Lower</td><td>High</td><td>Glide-focused and less grabby; less bite for hard pushes and sharp stops.</td></tr>
+          <tr data-roh="1"><td>1&quot;</td><td>Extremely shallow</td><td>Low</td><td>Very high</td><td>Maximum glide focus; reduced bite may make edge holds and powerful pushes feel less secure.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="big-results" data-out="sharpening-age-advice" aria-live="polite">
+      <strong>How the suggestion is determined</strong>
+      <p>Age, weight and skating / edge-control experience are considered together. Age is context only and does not determine the recommendation by itself.</p>
+    </div>
+    <p class="big-note">Age is only a rough indicator. Body weight, skating strength, edge-control skill, blade profile, ice conditions and personal preference all affect how a hollow feels. Smaller or lighter goalies may find a shallower hollow easier to move on, while stronger goalies may prefer more bite—but this is individual. If changing your hollow, move one step at a time and discuss the choice with your skate sharpener or goalie coach.</p>
+    <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
+  </section>
 
   <div class="big-foot"><strong>Important:</strong> These tools are intended for development and self-tracking. Statistics are most useful when recorded consistently and considered alongside shot quality, competition level, team defence and coaching feedback. Blue Ice Goaltending should review age-specific benchmarks before using them to evaluate players.</div>
 </div>
@@ -645,6 +708,52 @@ Paste this entire snippet into a WordPress Custom HTML block.
   function calcGsax(){const x=num('gsax-xga'),ga=num('gsax-ga');if(x!==null||ga!==null){if(!Number.isFinite(x)||x<0||!Number.isInteger(ga)||ga<0){err('gsax','Enter expected goals as a non-negative number and actual goals as a non-negative whole number.');}else{let v=x-ga;out('gsax-value',(v>0?'+':'')+v.toFixed(2));out('gsax-meaning',v>0?'Goals prevented above expected':v<0?'More goals allowed than expected':'Exactly at expected');err('gsax','');}}else{out('gsax-value','—');out('gsax-meaning','—');}
     ['high','low'].forEach(z=>{let sh=num('danger-'+z+'-shots'),g=num('danger-'+z+'-ga');if(sh===null&&g===null){out('danger-'+z+'-pct','—');return;}if(!Number.isInteger(sh)||!Number.isInteger(g)||sh<0||g<0||g>sh){err('gsax','Danger-zone entries must be whole numbers; goals cannot exceed shots.');return;}out('danger-'+z+'-pct',pct(sh-g,sh));});}
   ['gsax-xga','gsax-ga','danger-high-shots','danger-high-ga','danger-low-shots','danger-low-ga'].forEach(k=>$('[data-v="'+k+'"]').addEventListener('input',calcGsax));
+
+  const sharpeningGuide={
+    '3/8':{depth:'Very deep',bite:'Very high',glide:'Lower',title:'Maximum grip and edge bite',text:'A deep hollow gives the edges a strong feel on the ice. It can help with powerful push-offs and holding an edge, but may feel grabby and create more resistance during shuffles and lateral slides.'},
+    '1/2':{depth:'Deep',bite:'High',glide:'Moderate to lower',title:'Strong grip with some glide',text:'A deeper, grip-focused option for confident edge engagement. It may feel more resistant during lateral movement than a shallower hollow.'},
+    '5/8':{depth:'Medium',bite:'Moderate',glide:'Moderate',title:'Balanced feel',text:'A middle-ground starting point that offers useful edge grip without feeling as aggressive as a deeper hollow.'},
+    '3/4':{depth:'Shallow',bite:'Moderate to lower',glide:'Higher',title:'More glide, less bite',text:'Can make shuffles, crease movements and lateral slides feel smoother, while requiring good edge control to generate strong pushes.'},
+    '7/8':{depth:'Very shallow',bite:'Lower',glide:'High',title:'Glide-focused',text:'A flatter hollow can make lateral movements and small adjustments feel smoother, but provides less bite for hard pushes and sharp stops.'},
+    '1':{depth:'Extremely shallow',bite:'Low',glide:'Very high',title:'Maximum glide focus',text:'This flatter option emphasizes glide and a less grabby feel. Reduced bite can make powerful push-offs, stopping and holding edges feel less secure.'}
+  };
+  function updateSharpeningContext(){
+    const age=val('sharpening-age'), weight=val('sharpening-weight'), experience=val('sharpening-experience');
+    const notes=[];
+    if(age==='U9'||age==='U11') notes.push('For younger goalies, prioritize comfort, balance and learning clean skating mechanics. Age alone is not a reason to choose more or less bite.');
+    else if(age==='U13'||age==='U15') notes.push('During growth and strength changes, reassess how the goalie moves rather than relying on age-group rules.');
+    else if(age==='U18'||age==='JuniorAdult') notes.push('Older age does not automatically call for a deeper hollow; skating technique and preferred feel matter more.');
+    if(weight==='under90'||weight==='90to119') notes.push('A lighter goalie may find a slightly shallower hollow easier to glide and move laterally on.');
+    else if(weight==='150plus') notes.push('A heavier goalie may engage the edges more readily, so a slightly shallower option may still provide enough bite.');
+    else if(weight==='120to149') notes.push('This middle weight range is a useful place to start with a balanced hollow and adjust based on on-ice feel.');
+    if(experience==='new') notes.push('For a newer goalie, prioritize predictable movement and avoid making a large change in edge bite all at once.');
+    else if(experience==='developing') notes.push('With developing edge control, start with a balanced option and assess pushes, stops, shuffles and recoveries.');
+    else if(experience==='experienced') notes.push('An experienced goalie can fine-tune toward more bite or more glide based on skating style and preference.');
+
+    let recommendation='5/8', reason='A balanced 5/8” hollow is the general starting suggestion when there is not enough information to justify moving shallower or deeper.';
+    if(weight==='under90'||weight==='90to119'){
+      recommendation=(experience==='experienced'?'3/4':'5/8');
+      reason=experience==='experienced'?'The lighter weight range and confident edge control make 3/4” a reasonable glide-focused starting test.':'For a lighter goalie who is newer or still developing edge control, 5/8” is a balanced starting point rather than jumping straight to a very shallow hollow.';
+    } else if(weight==='150plus'){
+      recommendation=(experience==='experienced'?'3/4':'5/8');
+      reason=experience==='experienced'?'The higher weight range can help engage the edges, and confident edge control makes 3/4” a reasonable glide-focused starting test.':'Start at 5/8” and assess edge security before considering a shallower hollow.';
+    } else if(experience==='new'||experience==='developing'){
+      recommendation='5/8';
+      reason='A balanced 5/8” hollow is a sensible starting point while skating and edge-control skills are developing.';
+    } else if(experience==='experienced'){
+      recommendation='5/8';
+      reason='With no strong weight-based reason to shift the recommendation, 5/8” is a balanced starting point. An experienced goalie can fine-tune from there.';
+    }
+    const g=sharpeningGuide[recommendation];
+    out('sharpening-selected',recommendation+'” ROH');out('sharpening-bite',g.bite);out('sharpening-glide',g.glide);out('sharpening-reason',reason);
+    root.querySelectorAll('[data-roh]').forEach(row=>{row.style.background=row.dataset.roh===recommendation?'#eaf4fa':'';row.style.fontWeight=row.dataset.roh===recommendation?'700':'';});
+    const box=$('[data-out="sharpening-age-advice"]');
+    box.innerHTML='<strong>Why this was suggested</strong>'+(notes.length?'<ul style="margin:8px 0 0;padding-left:20px">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'<p>Complete any of the optional inputs to add context to the suggestion. The default recommendation is a balanced starting point.</p>')+'<p class="big-note">This is a general starting suggestion, not a prescription. Blade profile, ice conditions, strength, technique and personal preference all affect feel. Change one step at a time and confirm with a qualified skate sharpener or goalie coach.</p>';
+  }
+  ['sharpening-age','sharpening-weight','sharpening-experience'].forEach(key=>{
+    const el=$('[data-v="'+key+'"]'); if(el) el.addEventListener('change',updateSharpeningContext);
+  });
+  updateSharpeningContext();
 
 })();
 </script>
