@@ -543,13 +543,33 @@ Paste this entire snippet into a WordPress Custom HTML block.
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
-  <section class="big-tool" id="big-positioning">
+  <section class="big-tool positioning-tool" id="big-positioning">
+    <style>
+      #big-goalie-toolkit .positioning-tool{background:#f7fbff;border:1px solid #d7e5f0;padding:24px;border-radius:14px}
+      #big-goalie-toolkit .positioning-tool h3{font-size:24px;margin-bottom:7px}
+      #big-goalie-toolkit .positioning-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:16px;align-items:start}
+      #big-goalie-toolkit .positioning-rink-card,#big-goalie-toolkit .positioning-dashboard{background:#fff;border:1px solid #dce7ef;border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(11,31,58,.06)}
+      #big-goalie-toolkit .positioning-card-title{font-size:14px;font-weight:800;letter-spacing:.2px;color:#0b1f3a!important;margin:0 0 10px}
+      #big-goalie-toolkit .positioning-rink-card svg{background:linear-gradient(180deg,#fff 0%,#f1f8fc 100%)!important;border:0!important;border-radius:8px!important;margin-top:4px!important}
+      #big-goalie-toolkit .positioning-dashboard{padding:16px}
+      #big-goalie-toolkit .positioning-dashboard .big-results{background:transparent;padding:0;margin:0}
+      #big-goalie-toolkit .positioning-dashboard .big-result{display:block;padding:10px 0;border-bottom:1px solid #e5edf3}
+      #big-goalie-toolkit .positioning-dashboard .big-result span{display:block;color:#526579!important;font-size:12px;font-weight:600;margin-bottom:3px}
+      #big-goalie-toolkit .positioning-dashboard .big-result strong{display:block;color:#0b1f3a!important;font-size:17px}
+      #big-goalie-toolkit .positioning-dashboard [data-out="positioning-depth-value"]{display:inline-block;background:#dff4e5;color:#16743a!important;padding:6px 10px;border-radius:6px;font-size:15px}
+      #big-goalie-toolkit .positioning-dashboard .big-note{color:#526579!important;font-size:12px;line-height:1.45}
+      #big-goalie-toolkit .positioning-tool .big-actions button{background:#0755b5!important;color:#fff!important;border-radius:5px;padding:11px 18px}
+      #big-goalie-toolkit .positioning-tool .big-actions button:hover{background:#0b1f3a!important}
+      #big-goalie-toolkit .positioning-tool table{background:#fff}
+      #big-goalie-toolkit .positioning-tool th{background:#eaf4fa;color:#0b1f3a!important}
+      @media(max-width:760px){#big-goalie-toolkit .positioning-layout{grid-template-columns:1fr}#big-goalie-toolkit .positioning-tool{padding:15px}}
+    </style>
     <h3>13. Goalie Angle &amp; Positioning Coach</h3>
     <p class="big-desc">Place or drag the puck and the blue goalie automatically moves to the suggested position and depth. You can still drag the blue goalie afterward to compare a different position.</p>
-    <div class="big-grid">
-      <div>
-        <div class="big-results" style="margin-top:0">
-          <strong>Interactive rink view</strong>
+    <div class="positioning-layout">
+      <div class="positioning-rink-card">
+        <div>
+          <strong class="positioning-card-title">Rink View</strong>
           <p class="big-note"><strong>How to use:</strong> 1. Click or drag the red puck to change the threat location. 2. The blue G automatically moves to the suggested position and depth. 3. Drag the blue G afterward if you want to compare another position. The green T remains as the suggested target.</p>
           <svg data-positioning-rink viewBox="0 0 600 430" role="img" aria-label="Top-down hockey zone showing the net, puck, goalie and shooting angle" style="width:100%;height:auto;display:block;touch-action:none;background:#f8fcff;border:1px solid #b9cbd8;border-radius:8px;margin-top:10px">
             <defs>
@@ -601,15 +621,25 @@ Paste this entire snippet into a WordPress Custom HTML block.
           <div class="big-actions"><button type="button" class="big-secondary" data-action="positioning-reset">Reset scenario</button></div>
         </div>
       </div>
-      <div>
+      <div class="positioning-dashboard">
         <div class="big-results" aria-live="polite">
+          <strong class="positioning-card-title">Current Measurements</strong>
           <div class="big-result"><span>Recommended depth tier</span><strong data-out="positioning-depth-value">B — Base</strong></div>
+          <div class="big-result"><span>Suggested stance / readiness</span><strong data-out="positioning-stance-value">Athletic ready stance</strong></div>
+          <p class="big-note" data-out="positioning-stance-note" style="margin:6px 0 10px">Stay balanced, hands forward and ready to move.</p>
           <div class="big-result"><span>Threat location</span><strong data-out="positioning-location">High slot</strong></div>
-          <div class="big-result"><span>Open-net angle from puck</span><strong data-out="positioning-angle">—</strong></div>
-          <div class="big-result"><span>Goalie-to-post angle (updates as you drag)</span><strong data-out="positioning-goalie-angle">—</strong></div>
+          <div class="big-result"><span>Shot angle (open-net angle)</span><strong data-out="positioning-angle">—</strong></div>
+          <div class="big-result"><span>Goalie-to-post angle</span><strong data-out="positioning-goalie-angle">—</strong></div>
           <div class="big-result"><span>Alignment check</span><strong data-out="positioning-check">Aligned</strong></div>
-          <p class="big-note" style="margin:8px 0 0">The recommendation uses the A–D depth tiers below. It can estimate depth from puck location and angle, but it cannot see breakaways, lateral pass options, screens or rebound situations. Use those game reads to adjust the recommendation.</p>
-        <div class="big-tablewrap" style="margin-top:12px"><table aria-label="A to D goaltending depth tiers">
+          <p class="big-note" style="margin:8px 0 0">The recommendation uses the A–D depth tiers. It estimates depth from puck location and angle, but cannot see breakaways, lateral pass options, screens or rebound situations. Use those game reads to adjust the recommendation.</p>
+
+        </div>
+        <p class="big-note" data-out="positioning-explanation">When you move the red puck, the blue G automatically moves to the suggested position. You can then drag the blue G manually to compare another position; the green T stays on the suggested target.</p>
+      </div>
+    </div>
+    <div class="positioning-depth-definitions" style="margin-top:20px">
+      <strong class="positioning-card-title">Depth Tier Definitions</strong>
+        <div class="big-tablewrap" style="margin-top:10px"><table aria-label="A to D goaltending depth tiers">
           <thead><tr><th>Depth tier</th><th>Foot / body reference</th><th>When to use it</th><th>Trade-off</th></tr></thead>
           <tbody>
             <tr><td><strong>A — Aggressive</strong></td><td>Feet outside the crease top (often about 2+ ft out)</td><td>Breakaways, partial breaks or early rush entries with low pass risk</td><td>Maximum angle coverage, but hardest to recover laterally</td></tr>
@@ -619,11 +649,8 @@ Paste this entire snippet into a WordPress Custom HTML block.
           </tbody>
         </table></div>
         <p class="big-note">A — Aggressive may be suggested for a central, direct shooting lane as a location-based teaching estimate. Confirm there is no lateral pass, screen or other coverage threat before challenging outside the crease.</p>
-        </div>
-        <p class="big-note" data-out="positioning-explanation">When you move the red puck, the blue G automatically moves to the suggested position. You can then drag the blue G manually to compare another position; the green T stays on the suggested target.</p>
-      </div>
     </div>
-    <p class="big-note">Coaching note: this is a simplified top-down teaching visual. The target uses the A–D depth zones as a simplified location-based teaching estimate. A is outside the crease, B is at the top of the crease, C is in the blue paint, and D is on the goal line. Real depth also depends on the goalie's size, stance, movement, screens, pass options, rebound situation and coaching system.</p>
+    <p class="big-note">Coaching note: this is a simplified top-down teaching visual. The target uses the A–D depth zones as a simplified location-based teaching estimate. The stance suggestion is also a location-based cue, not a definitive instruction. A is outside the crease, B is at the top of the crease, C is in the blue paint, and D is on the goal line. Real depth and stance depend on the goalie, shooter, movement, screens, pass options, rebound situation and coaching system.</p>
     <a class="big-back-to-menu" href="#toolkit-menu" aria-label="Back to the tools menu"><span class="big-back-arrow" aria-hidden="true">↑</span><span>Back to tools menu</span></a>
   </section>
 
@@ -915,6 +942,15 @@ Paste this entire snippet into a WordPress Custom HTML block.
     }
         function angle(a,b,c){const v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};const dot=v1.x*v2.x+v1.y*v2.y;return Math.acos(clamp(dot/(Math.hypot(v1.x,v1.y)*Math.hypot(v2.x,v2.y)), -1,1))*180/Math.PI;}
     function labelLocation(){if(p.y>255)return p.x<250?'Left goal-line area':p.x>350?'Right goal-line area':'Low slot';if(p.y>175)return p.x<240?'Left circle':p.x>360?'Right circle':'Slot';return p.x<220?'Left point / wing':p.x>380?'Right point / wing':'High slot';}
+    function stanceRecommendation(){
+      const dx=Math.abs(p.x-goal.x), dy=goal.y-p.y, distance=Math.hypot(dx,dy);
+      const angleFromCentre=Math.atan2(dx,Math.max(1,dy))*180/Math.PI;
+      if(p.y>=330 || distance<65) return {title:'Post integration / RVH consideration',note:'Get set at the post and seal the short side. Use RVH only when the play and your coaching system call for it; stay ready for a pass or wraparound.'};
+      if(distance<125) return {title:'Compact, reactive stance',note:'Stay balanced with hands active and weight centered, ready to react to a quick shot, deke or rebound.'};
+      if(angleFromCentre>=34) return {title:'Athletic stance — lateral readiness',note:'Keep a balanced, mobile stance with hands available. Be prepared to move across if a pass or lateral play develops.'};
+      if(distance>=205) return {title:'Ready / set stance',note:'Establish a balanced set position, hands forward and eyes on the puck. Be ready to track the shot without overcommitting.'};
+      return {title:'Athletic ready stance',note:'Stay tall enough to see the play, knees flexed, hands forward and weight balanced for movement in either direction.'};
+    }
     function update(){const r=recommended();
       puck.setAttribute('cx',p.x);puck.setAttribute('cy',p.y);goalie.setAttribute('cx',g.x);goalie.setAttribute('cy',g.y);const goalieLabel=$('[data-goalie-label]');goalieLabel.setAttribute('x',g.x);goalieLabel.setAttribute('y',g.y+5);target.setAttribute('cx',r.x);target.setAttribute('cy',r.y);const targetLabel=$('[data-recommended-label]');targetLabel.setAttribute('x',r.x);targetLabel.setAttribute('y',r.y+5);
       $('[data-angle-left]').setAttribute('x1',p.x);$('[data-angle-left]').setAttribute('y1',p.y);$('[data-angle-right]').setAttribute('x1',p.x);$('[data-angle-right]').setAttribute('y1',p.y);
@@ -923,7 +959,8 @@ Paste this entire snippet into a WordPress Custom HTML block.
       $('[data-goalie-left]').setAttribute('x1',g.x);$('[data-goalie-left]').setAttribute('y1',g.y);$('[data-goalie-right]').setAttribute('x1',g.x);$('[data-goalie-right]').setAttribute('y1',g.y);
       const tier=depthTier();
       const depthLabel=({A:'A — Aggressive',B:'B — Base',C:'C — Conservative',D:'D — Defensive'})[tier];
-      out('positioning-location',labelLocation());out('positioning-angle',a.toFixed(1)+'°');out('positioning-goalie-angle',ga.toFixed(1)+'°');out('positioning-check',err<13?'Aligned':err<30?'Slight adjustment':'Outside target line');out('positioning-depth-value',depthLabel);
+      const stance=stanceRecommendation();
+      out('positioning-location',labelLocation());out('positioning-angle',a.toFixed(1)+'°');out('positioning-goalie-angle',ga.toFixed(1)+'°');out('positioning-check',err<13?'Aligned':err<30?'Slight adjustment':'Outside target line');out('positioning-depth-value',depthLabel);out('positioning-stance-value',stance.title);out('positioning-stance-note',stance.note);
       out('positioning-explanation',err<13?'The blue goalie marker is on the green suggested target. Now check stance, hands, and readiness for the next play.':'The blue goalie marker is '+(err<30?'slightly':'noticeably')+' away from the green target. Drag the blue G toward the green T to compare your positioning.');
     }
     function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return {x:clamp(q.x,30,570),y:clamp(q.y,30,365)};}
